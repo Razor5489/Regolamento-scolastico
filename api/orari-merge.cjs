@@ -2,7 +2,7 @@
 
 // Calcola solo le modifiche dell'utente rispetto alla sua versione iniziale.
 // I valori non modificati non possono sovrascrivere il lavoro di altri docenti.
-const PERIODS=['1-1','1-2','2-1','2-2'];
+const PERIODS=['1-1','1-2','2-1','2-2','3-1','3-2'];
 const HOUSES=['grifondoro','tassorosso','corvonero','serpeverde'];
 const ROLES=['primary','secondary','staff'];
 const copy=v=>JSON.parse(JSON.stringify(v));
