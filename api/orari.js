@@ -5,13 +5,13 @@ const {readSchedule,writeSchedule}=require('./orari-store.cjs');
 const {computeChanges,applyChanges}=require('./orari-merge.cjs');
 
 const DAYS=['Lunedì','Martedì','Mercoledì','Giovedì','Venerdì'];
-const KEYS=['1-1','1-2','2-1','2-2'];
+const KEYS=['1-1','1-2','2-1','2-2','3-1','3-2'];
 const HOUSES=['grifondoro','tassorosso','corvonero','serpeverde'];
 
 function valid(doc){
   if(!doc||typeof doc!=='object'||!doc.schedules||!doc.teachers||
      typeof doc.schedules!=='object'||typeof doc.teachers!=='object')return false;
-  if(Object.keys(doc.schedules).length!==4||Object.keys(doc.schedules).some(k=>!KEYS.includes(k)))return false;
+  if(Object.keys(doc.schedules).length!==6||Object.keys(doc.schedules).some(k=>!KEYS.includes(k)))return false;
   if(Object.keys(doc.teachers).length>40)return false;
   if(doc.leadership!==undefined){
     const positions=doc.leadership;
