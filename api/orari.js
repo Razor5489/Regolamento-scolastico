@@ -120,6 +120,11 @@ function passwordRole(req){
   return null;
 }
 module.exports=async function(req,res){
+  // CHIUSURA TEMPORANEA NIGHTFALL: ripristinare rimuovendo questo blocco.
+  // Non cancellare l'archivio; sospende letture autenticate e scritture.
+  res.setHeader('Cache-Control','no-store, max-age=0');
+  res.setHeader('X-Robots-Tag','noindex, nofollow, noarchive');
+  return res.status(503).json({error:'Il portale Orario Lezioni Nightfall è temporaneamente chiuso.'});
   if(!cors(req,res,'GET,POST,PUT'))return;
   if(!process.env.ADMIN_PASSWORD||!process.env.ORARI_DOCENTI_PASSWORD||
     !process.env.BLOB_READ_WRITE_TOKEN)return res.status(503).json({error:'Archivio orari non configurato.'});
