@@ -2,6 +2,11 @@
 const {readSchedule}=require('./orari-store.cjs');
 const ALLOWED='https://razor5489.github.io';
 module.exports=async function(req,res){
+  // CHIUSURA TEMPORANEA NIGHTFALL: sospende ogni accesso ai dati pubblici.
+  // I dati rimangono nel Blob privato, senza modifiche.
+  res.setHeader('Cache-Control','no-store, max-age=0');
+  res.setHeader('X-Robots-Tag','noindex, nofollow, noarchive');
+  return res.status(503).json({error:'Il portale Orario Lezioni Nightfall è temporaneamente chiuso.'});
   const origin=String(req.headers.origin||'');
   res.setHeader('Vary','Origin');
   res.setHeader('Cache-Control','no-store');
