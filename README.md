@@ -23,3 +23,11 @@ Il progetto Vercel ospita anche gli endpoint di Club e Orari: conservarli in ogn
 Backend: https://nightfall-regolamento-professori.vercel.app/
 
 *Creato per NightFall da Razor.*
+
+## Interfaccia aggiornata
+
+- `theme.css`: veste grafica responsive, contrasto di lettura, pulsanti e form più chiari.
+- `ux.js`: articoli espandibili, apertura/chiusura di tutte le voci, ricerca rapida negli articoli del pannello, duplicazione e riordino, anteprima della bozza, protezione contro la perdita di testi non salvati, stampa con tutte le voci aperte.
+- `index.html`: struttura del portale, delle schede, dei moduli e dei controlli.
+
+Per le distribuzioni manuali Vercel includere **tutti** i file sopra indicati, il percorso `club-scolastici/` e gli endpoint `api/` del repository, evitando di perdere le funzioni di Club e Orari. Nessuna modifica dell'interfaccia deve riscrivere il contenuto live del registro conservato in Vercel Blob.
