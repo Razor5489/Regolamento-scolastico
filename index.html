@@ -20,6 +20,7 @@ dialog{border:1px solid #a68a58;background:#f7f0df;color:var(--ink);padding:0;wi
 @media(max-width:580px){.header-inner{align-items:flex-start}.brand strong{font-size:14px}.brand small{font-size:9px}.header-actions{display:grid;gap:7px;justify-items:end}.header-actions a{display:none}.header-actions a.clubs-button,.header-actions a[href*="Biblioteca-Nightfall"]{display:inline-flex;font-size:11px;padding:8px 10px}.manage{font-size:11px;padding:8px 10px}.hero h1{font-size:39px}.section-inner{padding:20px 18px 22px}.section-card h3{font-size:21px}.toolbar{align-items:stretch}.tools,.search{width:100%}.tools .tool-btn{flex:none}.search{min-width:0}.intro-panel{padding:20px}.modal-body{padding:16px}.editor-row{align-items:flex-start;flex-direction:column}.mini-actions{flex-wrap:wrap}}
 @media print{.site-header,.hero,.toolbar,.toc,.notice,footer{display:none!important}.page-wrap{padding:0;max-width:none}.layout{display:block}.sections{gap:12px}.section-card{break-inside:avoid;box-shadow:none;background:#fff}.section-inner{padding:12px 16px}.page-head h2{font-size:24px}.intro-panel{box-shadow:none}.bottom-quote{margin-top:12px}body{background:white}}
 </style>
+<link rel="stylesheet" href="./theme.css">
 </head>
 <body>
 <header class="site-header">
@@ -44,10 +45,19 @@ dialog{border:1px solid #a68a58;background:#f7f0df;color:var(--ink);padding:0;wi
  <div id="draftBanner" class="notice" hidden>Stai visualizzando modifiche in bozza. Per renderle visibili a tutti, apri «Gestisci regolamento» e premi «Pubblica online».</div>
  <section id="intro" class="intro-panel" hidden><span class="smallcap" id="introLabel">Premessa · Direzione Scolastica</span><p id="preface"></p></section>
  <div class="toolbar">
-  <div class="tabs" role="tablist" aria-label="Sezioni del sito"><button id="tab-regolamento-scolastico" class="tab" type="button" role="tab" aria-selected="true">Regolamento scolastico</button><button id="tab-regolamento" class="tab" type="button" role="tab" aria-selected="false">Regolamento professori</button><button id="tab-linee-guida" class="tab" type="button" role="tab" aria-selected="false">Linee guida</button></div>
-  <div class="tools"><input id="search" class="search" type="search" placeholder="Cerca un argomento…" aria-label="Cerca nel regolamento"><button id="printBtn" class="tool-btn" type="button">Stampa / PDF</button></div>
+  <div class="tabs" role="tablist" aria-label="Documenti disponibili">
+   <button id="tab-regolamento-scolastico" class="tab" type="button" role="tab" aria-selected="true">Regolamento scolastico</button>
+   <button id="tab-regolamento" class="tab" type="button" role="tab" aria-selected="false">Regolamento professori</button>
+   <button id="tab-linee-guida" class="tab" type="button" role="tab" aria-selected="false">Linee guida</button>
+  </div>
+  <div class="tools">
+   <label class="search-wrap"><svg class="search-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="search" class="search" type="search" placeholder="Cerca articolo o parola…" aria-label="Cerca nel documento"></label>
+   <button id="expandAllBtn" class="tool-btn" type="button">Apri tutti</button>
+   <button id="collapseAllBtn" class="tool-btn" type="button">Chiudi tutti</button>
+   <button id="printBtn" class="tool-btn" type="button">Stampa / PDF</button>
+  </div>
  </div>
- <div class="page-head"><span id="pageKicker" class="eyebrow"></span><h2 id="pageTitle"></h2><p id="pageDescription"></p></div>
+ <div class="page-head"><span id="pageKicker" class="eyebrow"></span><h2 id="pageTitle"></h2><p id="pageDescription"></p><div id="documentMeta" class="document-meta" aria-live="polite"></div></div>
  <div class="layout">
   <aside class="toc" aria-label="Indice delle sezioni"><div class="toc-title">Indice dei capitoli</div><nav id="tocLinks" class="toc-links"></nav><div id="sectionCount" class="count"></div></aside>
   <div><div id="sections" class="sections"></div><div id="closingQuote" class="bottom-quote">«Un buon professore non è soltanto colui che insegna, ma colui che crea opportunità di Roleplay per gli altri.»</div></div>
@@ -62,36 +72,36 @@ dialog{border:1px solid #a68a58;background:#f7f0df;color:var(--ink);padding:0;wi
    <form id="loginForm"><label class="field"><span>Password di gestione</span><input id="adminPassword" type="password" autocomplete="current-password" maxlength="256" required placeholder="Inserisci la password"></label><p class="help">La password viene verificata dal servizio protetto, non è pubblicata nel codice del sito e non viene salvata nel browser.</p><div class="actions"><button id="loginBtn" type="submit" class="btn primary">Accedi</button></div><p id="loginStatus" class="state" role="status"></p></form>
   </section>
     <section id="editorPanel" hidden>
-   <div class="editor-header"><div><h3>Il registro scolastico di Hogwarts</h3><span class="success-hint">Puoi modificare titoli, testi, singole sezioni e ordine dei capitoli.</span></div><div class="actions"><button id="exportBtn" class="btn" type="button">Scarica backup</button><button id="logoutBtn" class="btn" type="button">Esci</button></div></div>
-   <label class="field"><span>Documento da modificare</span><select id="editorPage"><option value="regolamento-scolastico">Regolamento scolastico</option><option value="regolamento">Regolamento professori</option><option value="linee-guida">Linee guida</option></select></label>
-   <div class="editor-card" style="margin-bottom:20px">
-    <h4>Intestazione del documento</h4>
+   <div class="editor-header"><div><h3>Gestione dei documenti</h3><span class="success-hint">Seleziona un articolo, modifica il testo e salvalo nella bozza. Pubblica quando hai finito.</span></div><div class="actions"><button id="exportBtn" class="btn" type="button">Scarica backup</button><button id="logoutBtn" class="btn" type="button">Esci</button></div></div>
+   <label class="field editor-doc-select"><span>1 · Scegli il documento</span><select id="editorPage"><option value="regolamento-scolastico">Regolamento scolastico</option><option value="regolamento">Regolamento professori</option><option value="linee-guida">Linee guida</option></select></label>
+   <details class="editor-info-details"><summary>Modifica titolo, descrizione e firma finale</summary><div class="editor-card" style="border:0;box-shadow:none;padding:7px 0 12px"><h4>Intestazione del documento</h4>
     <form id="pageForm">
      <label class="field"><span>Titolo</span><input id="editPageTitle" required maxlength="180"></label>
      <label class="field"><span>Sottotitolo / descrizione</span><textarea id="editPageDescription" maxlength="850"></textarea></label><label class="field" id="closingField" hidden><span>Formula conclusiva</span><textarea id="editClosing" maxlength="1000"></textarea></label>
      <div class="actions"><button class="btn" type="submit">Salva intestazione nella bozza</button></div>
     </form>
-   </div>
+   </div></details>
    <div class="editor-grid">
     <div class="editor-card">
-     <h4>Capitoli del documento</h4>
-     <p class="help">Puoi modificare, riordinare o eliminare ogni capitolo.</p><div id="editorList" class="editor-list"></div>
-     <button id="newSection" class="btn" type="button">+ Nuovo capitolo</button>
+     <div class="editor-card-head"><div><h4>2 · Articoli e sezioni</h4><span class="help" id="editorCount">Seleziona un articolo per modificarlo.</span></div><button id="newSection" class="btn primary" type="button">+ Nuovo articolo</button></div>
+     <label class="editor-find"><svg class="search-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="editorSearch" type="search" aria-label="Cerca un articolo da modificare" placeholder="Trova un articolo da modificare…"></label>
+     <div id="editorList" class="editor-list"></div>
+     <p class="help">Puoi riordinare, duplicare o eliminare ogni voce. Le modifiche restano in bozza fino alla pubblicazione.</p>
     </div>
-    <div class="editor-card">
-     <h4 id="formHeading">Aggiungi un capitolo</h4>
+    <div class="editor-card editor-card-form">
+     <h4 id="formHeading">3 · Nuovo articolo</h4><p id="formHint" class="form-hint">Seleziona una voce dall’elenco a sinistra oppure aggiungine una nuova.</p>
      <form id="sectionForm">
       <label class="field"><span>Simbolo / emoji</span><input id="editIcon" maxlength="12" placeholder="📜"></label>
-      <label class="field"><span>Titolo del capitolo / articolo</span><input id="editTitle" required maxlength="140"></label><label class="field" id="chapterField" hidden><span>Capitolo scolastico (es. I — GERARCHIA SCOLASTICA)</span><input id="editChapter" maxlength="160"></label>
+      <label class="field"><span>Titolo del capitolo / articolo</span><input id="editTitle" required maxlength="140"></label><label class="field" id="chapterField" hidden><span>Capitolo scolastico di appartenenza</span><input id="editChapter" list="chapterOptions" maxlength="160" placeholder="Scrivi o seleziona un capitolo"><datalist id="chapterOptions"></datalist></label>
       <label class="field"><span>Introduzione (facoltativa)</span><textarea id="editIntro" maxlength="1000" rows="3"></textarea></label>
       <label class="field"><span>Regole e punti (una voce per riga; facoltativi per gli articoli scolastici)</span><textarea id="editPoints" class="bullets" required placeholder="Prima regola&#10;Seconda regola&#10;Terza regola"></textarea></label><label class="field" id="outroField" hidden><span>Testo dopo l’elenco / Provvedimenti</span><textarea id="editOutro" rows="5" maxlength="3000"></textarea></label>
-      <div class="actions"><button id="saveSection" class="btn primary" type="submit">Aggiungi alla bozza</button><button id="cancelSection" class="btn" type="button">Annulla</button></div>
+      <div class="actions"><button id="saveSection" class="btn primary" type="submit">Salva nella bozza</button><button id="cancelSection" class="btn" type="button">Annulla modifiche</button></div><p class="help">Suggerimento: premi Ctrl + Invio per salvare questo articolo nella bozza.</p>
      </form>
     </div>
    </div>
-   <details style="margin-top:18px"><summary style="cursor:pointer">Modifica anche la premessa generale</summary><form id="prefaceForm" style="padding-top:13px"><label class="field"><span>Premessa mostrata in alto</span><textarea id="editPreface" rows="5" maxlength="2200"></textarea></label><button class="btn" type="submit">Salva premessa nella bozza</button></form></details>
-   <div class="editor-footer"><div class="actions"><button id="publishBtn" class="btn primary" type="button">Pubblica online</button><button id="discardBtn" class="btn danger" type="button">Scarta la bozza</button></div><span id="dirtyLabel" class="help">Nessuna modifica in bozza</span></div>
-   <p id="editorStatus" class="state" role="status"></p>
+   <details class="editor-info-details"><summary>Modifica la premessa del documento</summary><form id="prefaceForm" style="padding-top:13px"><label class="field"><span>Premessa mostrata in alto</span><textarea id="editPreface" rows="5" maxlength="2200"></textarea></label><button class="btn" type="submit">Salva premessa nella bozza</button></form></details>
+   <div class="editor-footer"><div class="actions"><button id="publishBtn" class="btn primary" type="button">Pubblica online</button><button id="previewBtn" class="btn" type="button">Visualizza anteprima</button><button id="discardBtn" class="btn danger" type="button">Scarta la bozza</button></div><span id="dirtyLabel" class="help"><span class="status-dot"></span> Nessuna modifica in bozza</span></div>
+   <p id="editorStatus" class="state" role="status" aria-live="polite"></p>
    <p class="help">Le modifiche vengono salvate nell’archivio protetto di Nightfall e diventano subito consultabili anche sul sito pubblico. Le modifiche contemporanee vengono controllate per evitare sovrascritture.</p>
   </section>
  </div>
