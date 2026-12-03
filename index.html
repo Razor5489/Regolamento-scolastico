@@ -93,8 +93,8 @@ dialog{border:1px solid #a68a58;background:#f7f0df;color:var(--ink);padding:0;wi
      <form id="sectionForm">
       <label class="field"><span>Simbolo / emoji</span><input id="editIcon" maxlength="12" placeholder="📜"></label>
       <label class="field"><span>Titolo del capitolo / articolo</span><input id="editTitle" required maxlength="140"></label><label class="field" id="chapterField" hidden><span>Capitolo scolastico di appartenenza</span><input id="editChapter" list="chapterOptions" maxlength="160" placeholder="Scrivi o seleziona un capitolo"><datalist id="chapterOptions"></datalist></label>
-      <label class="field"><span>Introduzione (facoltativa)</span><textarea id="editIntro" maxlength="1000" rows="3"></textarea></label>
-      <label class="field"><span>Regole e punti (una voce per riga; facoltativi per gli articoli scolastici)</span><textarea id="editPoints" class="bullets" required placeholder="Prima regola&#10;Seconda regola&#10;Terza regola"></textarea></label><label class="field" id="outroField" hidden><span>Testo dopo l’elenco / Provvedimenti</span><textarea id="editOutro" rows="5" maxlength="3000"></textarea></label>
+      <label class="field"><span>Testo introduttivo (facoltativo)</span><textarea id="editIntro" maxlength="1000" rows="3"></textarea></label>
+      <label class="field"><span>Paragrafi di testo (uno per riga; facoltativi per gli articoli scolastici)</span><textarea id="editPoints" class="bullets" required placeholder="Scrivi un paragrafo per ogni riga, senza elenchi puntati."></textarea></label><label class="field" id="outroField" hidden><span>Testo conclusivo / Provvedimenti</span><textarea id="editOutro" rows="5" maxlength="3000"></textarea></label>
       <div class="actions"><button id="saveSection" class="btn primary" type="submit">Salva nella bozza</button><button id="cancelSection" class="btn" type="button">Annulla modifiche</button></div><p class="help">Suggerimento: premi Ctrl + Invio per salvare questo articolo nella bozza.</p>
      </form>
     </div>
@@ -130,13 +130,11 @@ function valid(content) {
 function appendBlocks(target,value,className=""){
  if(!value)return;
  for(const part of String(value).split(/\n\s*\n/).filter(Boolean)){
-  if(part.includes("\n• ")){
-   const [first,...bullets]=part.split("\n• ");
-   if(first)target.append(element("p",className,first));
-   const ul=element("ul");
-   for(const bullet of bullets)ul.append(element("li","",bullet));
-   target.append(ul);
-  }else target.append(element("p",className,part));
+  const lines=part.split("\n• ");
+  for(const line of lines){
+   const text=line.trim().replace(/^[•\\-]\s*/,"");
+   if(text)target.append(element("p",className+" text-paragraph",text));
+  }
  }
 }
 function refreshDraft() {
