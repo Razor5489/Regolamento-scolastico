@@ -83,18 +83,14 @@ render = function(){
    const body=element("div","article-body");
    appendBlocks(body,section.intro);
    if(section.points.length){
-    const list=element("ul");
-    for(const point of section.points)list.append(element("li","",point));
-    body.append(list);
+    for(const point of section.points)appendBlocks(body,point,"text-paragraph");
    }
    if(section.outro)appendBlocks(body,section.outro,"postscript");
    inner.append(body);
   }else{
    if(section.intro)inner.append(element("p","summary",section.intro));
    if(section.points.length){
-    const list=element("ul");
-    for(const point of section.points)list.append(element("li","",point));
-    inner.append(list);
+    for(const point of section.points)appendBlocks(inner,point,"text-paragraph");
    }
   }
   card.append(top,inner);
