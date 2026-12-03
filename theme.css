@@ -243,3 +243,10 @@ dialog::backdrop{background:#071d18c7;backdrop-filter:blur(3px)}
  .chapter-division{break-after:avoid}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+/* Lettura esclusivamente testuale: nessun punto elenco nella visualizzazione. */
+.section-card .text-paragraph{max-width:95ch;margin:0 0 15px;font:400 15px/1.88 var(--sans);color:#3f4f45;white-space:pre-line}
+.section-card .text-paragraph:last-child{margin-bottom:0}
+.section-card .article-body .text-paragraph{font:400 15px/1.88 var(--sans)}
+.section-card .section-inner > .text-paragraph:first-of-type{margin-top:4px}
+@media(max-width:580px){.section-card .text-paragraph,.section-card .article-body .text-paragraph{font-size:14px;line-height:1.83}}
