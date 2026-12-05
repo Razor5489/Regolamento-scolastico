@@ -55,6 +55,10 @@ function richSanitizeNode(node){
   if(color)result.style.color=color;
   if(background)result.style.backgroundColor=background;
   if(size)result.style.fontSize=size;
+  if(/^(bold|[6-9]00)$/.test(node.style?.fontWeight||""))result.style.fontWeight="bold";
+  if(node.style?.fontStyle==="italic")result.style.fontStyle="italic";
+  const decorations=String(node.style?.textDecorationLine||"");
+  if(decorations==="underline"||decorations==="line-through")result.style.textDecorationLine=decorations;
  }
  if(result.nodeType===Node.ELEMENT_NODE&&result.tagName==="A"){
   const href=String(node.getAttribute("href")||"").trim();
