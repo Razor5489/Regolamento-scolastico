@@ -23,18 +23,18 @@ render = function(){
  const page=pageById(activePage),school=activePage==="regolamento-scolastico";
  $("loading").hidden=true;$("intro").hidden=false;
  $("introLabel").textContent=school?"Premessa · Presidenza di Hogwarts":"Premessa · Direzione Scolastica";
- $("preface").textContent=(school?page.preface:state.preface)||"";
+ richInto($("preface"),(school?page.preface:state.preface)||"");
  for(const id of ["regolamento","linee-guida","regolamento-scolastico"])
   $("tab-"+id).setAttribute("aria-selected",String(activePage===id));
- $("pageKicker").textContent=page.kicker||"";
- $("pageTitle").textContent=page.title;
- $("pageDescription").textContent=page.description||"";
- $("closingQuote").textContent=school?(page.closing||"Per Hogwarts e per la sicurezza della sua comunità."):"«Un buon professore non è soltanto colui che insegna, ma colui che crea opportunità di Roleplay per gli altri.»";
+ richInto($("pageKicker"),page.kicker||"");
+ richInto($("pageTitle"),page.title);
+ richInto($("pageDescription"),page.description||"");
+ richInto($("closingQuote"),school?(page.closing||"Per Hogwarts e per la sicurezza della sua comunità."):"«Un buon professore non è soltanto colui che insegna, ma colui che crea opportunità di Roleplay per gli altri.»");
  const query=$("search").value.trim().toLocaleLowerCase("it");
  const matches=page.sections.map((section,index)=>({section,index})).filter(({section})=>
-  [section.chapter||"",section.title,section.intro,section.outro||"",...section.points].join(" ").toLocaleLowerCase("it").includes(query));
+  richPlain([section.chapter||"",section.title,section.intro,section.outro||"",...section.points].join(" ")).toLocaleLowerCase("it").includes(query));
  $("sections").replaceChildren();$("tocLinks").replaceChildren();$("documentMeta").replaceChildren();
- const articleTotal=school?page.sections.filter(s=>/^Art\.\s*\d+/i.test(s.title)).length:page.sections.length;
+ const articleTotal=school?page.sections.filter(s=>/^Art\.\s*\d+/i.test(richPlain(s.title))).length:page.sections.length;
  const chapters=school?new Set(page.sections.map(s=>s.chapter||"Altre disposizioni")).size:0;
  const chips=[school?articleTotal+" articoli":articleTotal+" sezioni"];
  if(school)chips.push(chapters+" capitoli");
@@ -51,17 +51,17 @@ render = function(){
    const chapterAnchor="capitolo-"+section.id;
    const group=element("div","chapter-division");
    group.id=chapterAnchor;
-   group.append(element("h3","",lastChapter));
+   group.append(richEl("h3","",lastChapter));
    $("sections").append(group);
    const nav=element("a");
    nav.href="#"+chapterAnchor;
-   nav.textContent=lastChapter;
+   nav.textContent=richPlain(lastChapter);
    $("tocLinks").append(nav);
   }
   if(!school){
    const nav=element("a");
    nav.href="#"+anchor;
-   nav.append(element("em","",roman(index+1)),document.createTextNode(section.title));
+   nav.append(element("em","",roman(index+1)),document.createTextNode(richPlain(section.title)));
    $("tocLinks").append(nav);
   }
   const card=element("details","section-card");
@@ -70,12 +70,12 @@ render = function(){
   card.open=!!query || (uxOpenStates.has(key)?uxOpenStates.get(key):(!school||index<3));
   card.addEventListener("toggle",()=>uxOpenStates.set(key,card.open));
   const top=element("summary","section-top");
-  top.setAttribute("aria-label","Apri o chiudi "+section.title);
+  top.setAttribute("aria-label","Apri o chiudi "+richPlain(section.title));
   top.append(element("span","section-icon",section.icon||"📜"));
   const heading=element("div","section-heading");
   heading.append(element("div","section-number",school?"Articolo · Hogwarts":"Sezione "+roman(index+1)));
-  heading.append(element("h3","",section.title));
-  const teaser=(section.intro||section.points[0]||"").replace(/\s+/g," ").trim();
+  heading.append(richEl("h3","",section.title));
+  const teaser=richPlain(section.intro||section.points[0]||"").replace(/\s+/g," ").trim();
   if(teaser)heading.append(element("p","section-teaser",teaser.length>150?teaser.slice(0,148)+"…":teaser));
   top.append(heading,element("span","section-chevron","⌄"));
   const inner=element("div","section-inner");
@@ -88,7 +88,7 @@ render = function(){
    if(section.outro)appendBlocks(body,section.outro,"postscript");
    inner.append(body);
   }else{
-   if(section.intro)inner.append(element("p","summary",section.intro));
+   if(section.intro)inner.append(richEl("p","summary",section.intro));
    if(section.points.length){
     for(const point of section.points)appendBlocks(inner,point,"text-paragraph");
    }
@@ -140,18 +140,18 @@ renderEditorList = function(){
  const search=$("editorSearch").value.trim().toLocaleLowerCase("it");
  list.replaceChildren();
  const matches=page.sections.map((section,index)=>({section,index}))
-  .filter(({section})=>[section.title,section.intro,section.chapter||"",...section.points].join(" ").toLocaleLowerCase("it").includes(search));
+  .filter(({section})=>richPlain([section.title,section.intro,section.chapter||"",...section.points].join(" ")).toLocaleLowerCase("it").includes(search));
  $("editorCount").textContent=matches.length+" su "+page.sections.length+" voci"+(search?" trovate":"");
  let chapter="";
  for(const {section,index} of matches){
   if(editorPage==="regolamento-scolastico"&&section.chapter!==chapter){
    chapter=section.chapter||"Altri articoli";
-   list.append(element("div","editor-list-group",chapter));
+   list.append(richEl("div","editor-list-group",chapter));
   }
   const row=element("div","editor-row"+(section.id===editingId?" active":""));
   const name=element("div");
-  name.append(element("strong","",section.title));
-  name.append(element("small","",section.chapter||("Sezione "+(index+1)+" · "+section.points.length+" punti")));
+  name.append(richEl("strong","",section.title));
+  name.append(richEl("small","",section.chapter||("Sezione "+(index+1)+" · "+section.points.length+" paragrafi")));
   const buttons=element("div","mini-actions");
   const edit=element("button","","Modifica");
   const duplicate=element("button","","Duplica");
@@ -161,8 +161,8 @@ renderEditorList = function(){
   for(const button of [edit,duplicate,up,down,remove])button.type="button";
   up.disabled=index===0;down.disabled=index===page.sections.length-1;
   up.title="Sposta sopra";down.title="Sposta sotto";
-  up.setAttribute("aria-label","Sposta sopra "+section.title);
-  down.setAttribute("aria-label","Sposta sotto "+section.title);
+  up.setAttribute("aria-label","Sposta sopra "+richPlain(section.title));
+  down.setAttribute("aria-label","Sposta sotto "+richPlain(section.title));
   edit.onclick=()=>{
    if(!uxConfirmAbandon())return;
    editingId=section.id;
@@ -173,7 +173,7 @@ renderEditorList = function(){
    $("editOutro").value=section.outro||"";
    $("editPoints").value=section.points.join("\n");
    $("formHeading").textContent="3 · Modifica articolo o sezione";
-   $("formHint").textContent="Stai modificando «"+section.title+"». Salva nella bozza prima di pubblicare.";
+   $("formHint").textContent="Stai modificando «"+richPlain(section.title)+"». Salva nella bozza prima di pubblicare.";
    $("saveSection").textContent="Salva modifiche nella bozza";
    uxCaptureForm();
    renderEditorList();
@@ -194,7 +194,7 @@ renderEditorList = function(){
   down.onclick=()=>moveSection(index,1);
   remove.onclick=()=>{
    if(!uxConfirmAbandon())return;
-   if(!confirm("Eliminare «"+section.title+"» dalla bozza?"))return;
+   if(!confirm("Eliminare «"+richPlain(section.title)+"» dalla bozza?"))return;
    page.sections.splice(index,1);
    if(editingId===section.id)resetSectionForm();
    renderEditorList();render();
@@ -244,7 +244,7 @@ $("sectionForm").onsubmit=event=>{
  event.preventDefault();
  const title=$("editTitle").value.trim();
  const points=$("editPoints").value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
- if(!title||(editorPage!=="regolamento-scolastico"&&!points.length)){
+ if(!richPlain(title).trim()||(editorPage!=="regolamento-scolastico"&&!points.length)){
   setStatus("Inserisci un titolo e almeno un punto per questa sezione.");return;
  }
  if(points.some(v=>v.length>1800)){
