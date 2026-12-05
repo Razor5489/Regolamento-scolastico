@@ -20,7 +20,7 @@ async function readStored(){
 }
 async function readDocument(){
  const current=await readStored();
- if(current)return current;
+ if(current)return migrateLegacyGuide(current);
  // Primo utilizzo: importa la versione GitHub attualmente pubblicata.
  // In seguito le modifiche vengono conservate nell'archivio privato Vercel.
  const response=await fetch(SEED,{cache:'no-store'});
@@ -34,7 +34,7 @@ async function readDocument(){
   });
   const sha=normalizeEtag(created.etag);
   if(!sha)throw new Error('Non è stato possibile determinare la revisione iniziale.');
-  return {document,sha};
+  return migrateLegacyGuide({document,sha});
  }catch(error){
   const concurrent=await readStored();
   if(concurrent)return concurrent;
@@ -57,5 +57,24 @@ async function saveDocument(document,expectedSha){
   }
   throw error;
  }
+}
+// Remove the retired guidelines from the real online register, without touching
+// the two remaining documents or any other metadata (clubsPage, etc.).
+// Concurrent updates are protected by the Blob ETag precondition.
+async function migrateLegacyGuide(current){
+ if(!current.document.pages.some(page=>page.id==='linee-guida'))return current;
+ const document={...current.document,pages:current.document.pages.filter(page=>page.id!=='linee-guida')};
+ const saved=await saveDocument(document,current.sha);
+ if(saved.error){
+  if(saved.status===409){
+   const latest=await readStored();
+   if(latest)return migrateLegacyGuide(latest);
+  }
+  // The retired section must never be shown in either public or admin responses.
+  // The next successful read/save will retry the persistent cleanup.
+  console.error('Migrazione linee guida:',saved.error);
+  return {document,sha:current.sha};
+ }
+ return {document,sha:saved.sha};
 }
 module.exports={readDocument,saveDocument};
