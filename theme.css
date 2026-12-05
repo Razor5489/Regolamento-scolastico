@@ -287,3 +287,14 @@ dialog::backdrop{background:#071d18c7;backdrop-filter:blur(3px)}
 
 /* Due sezioni di navigazione: entrambe accessibili anche da smartphone. */
 @media(max-width:580px){.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.tabs .tab:first-child{grid-column:auto}}
+
+/* Contatore visitatori: informativo e discreto, adattabile agli schermi piccoli. */
+footer{align-items:center}
+.visitor-counter{display:flex;align-items:center;gap:11px;min-height:54px;padding:8px 13px;border:1px solid #d4b77a45;border-radius:10px;background:#ffffff09;color:#e4cc94;letter-spacing:0;font:500 12px/1.35 var(--sans)}
+.visitor-counter svg{flex:none;color:#d4be8d}
+.visitor-copy{display:grid;gap:3px}
+.visitor-copy strong{font:650 12px/1.2 var(--sans);color:#e8e7dc;letter-spacing:.015em}
+.visitor-copy small{font:400 10px/1.35 var(--sans);color:#c3bca3;letter-spacing:0}
+.visitor-number{font:750 22px/1.2 var(--sans);font-variant-numeric:tabular-nums;color:#f2d89d;min-width:2ch;text-align:right;padding-left:9px}
+@media(max-width:720px){footer{justify-content:center;text-align:center}.visitor-counter{order:-1;min-width:175px}}
+@media print{.visitor-counter{display:none!important}}
