@@ -57,35 +57,57 @@ function activeNow(items,now){
  return items.filter(x=>x.t>now-ONLINE_WINDOW_MS&&x.t<=now+2000);
 }
 function activeTotal(items,now){return new Set(activeNow(items,now).map(x=>x.h)).size;}
-async function register(id){
- const hash=crypto.createHash('sha256').update(id,'utf8').digest('hex');
- for(let attempt=0;attempt<9;attempt++){
-  const previous=await readCounter();
-  const now=Date.now();
-  const active=activeNow(previous.active,now);
-  const known=previous.hashes.includes(hash);
-  const prior=active.find(x=>x.h===hash);
-  if(known&&prior&&now-prior.t<HEARTBEAT_COALESCE_MS)
-   return {total:previous.total,online:activeTotal(active,now),counted:false};
-  const nextActive=[...active.filter(x=>x.h!==hash),{h:hash,t:now}].slice(-MAX_ACTIVE);
-  const next={
+function nextCounter(previous,hash,now){
+ const active=activeNow(previous.active,now);
+ const known=previous.hashes.includes(hash);
+ const prior=active.find(x=>x.h===hash);
+ if(known&&prior&&now-prior.t<HEARTBEAT_COALESCE_MS)
+  return {unchanged:true,total:previous.total,online:activeTotal(active,now),counted:false};
+ const nextActive=[...active.filter(x=>x.h!==hash),{h:hash,t:now}].slice(-MAX_ACTIVE);
+ return {
+  unchanged:false,
+  total:previous.total+(known?0:1),
+  online:activeTotal(nextActive,now),
+  counted:!known,
+  next:{
    version:2,
    total:previous.total+(known?0:1),
    hashes:known?previous.hashes:[...previous.hashes,hash].slice(-LIMIT),
    active:nextActive
-  };
+  }
+ };
+}
+async function register(id){
+ const hash=crypto.createHash('sha256').update(id,'utf8').digest('hex');
+ // Prefer a compare-and-swap write to avoid losing simultaneous visits.
+ for(let attempt=0;attempt<3;attempt++){
+  const previous=await readCounter();
+  const record=nextCounter(previous,hash,Date.now());
+  if(record.unchanged)return {total:record.total,online:record.online,counted:false};
   try{
-   const options={access:'private',addRandomSuffix:false,allowOverwrite:!!previous.etag,
-     contentType:'application/json; charset=utf-8',cacheControlMaxAge:60};
+   const options={
+    access:'private',addRandomSuffix:false,allowOverwrite:!!previous.etag,
+    contentType:'application/json; charset=utf-8',cacheControlMaxAge:60
+   };
    if(previous.etag)options.ifMatch=previous.etag;
-   await put(FILE,JSON.stringify(next),options);
-   return {total:next.total,online:activeTotal(nextActive,now),counted:!known};
+   await put(FILE,JSON.stringify(record.next),options);
+   return {total:record.total,online:record.online,counted:record.counted};
   }catch(error){
    if(!isConflict(error))throw error;
-   await pause(40+attempt*35);
+   await pause(90+attempt*75);
   }
  }
- throw new Error('Contatore momentaneamente occupato');
+ // Some existing Vercel Blob stores repeatedly reject conditional writes
+ // even on uncontended updates. A final unconditional overwrite lets the
+ // public counter keep updating. Results remain approximate under races.
+ const previous=await readCounter();
+ const record=nextCounter(previous,hash,Date.now());
+ if(record.unchanged)return {total:record.total,online:record.online,counted:false};
+ await put(FILE,JSON.stringify(record.next),{
+  access:'private',addRandomSuffix:false,allowOverwrite:true,
+  contentType:'application/json; charset=utf-8',cacheControlMaxAge:60
+ });
+ return {total:record.total,online:record.online,counted:record.counted,approximate:true};
 }
 
 module.exports=async function(req,res){
