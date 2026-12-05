@@ -27,7 +27,8 @@ module.exports=async function(req,res){
  if(Buffer.byteLength(JSON.stringify(body.document),'utf8')>150000)
   return res.status(413).json({error:'Documento troppo grande.'});
  try{
-  const saved=await saveDocument(body.document,body.sha);
+  const cleanDocument={...body.document,pages:body.document.pages.filter(page=>page.id!=='linee-guida')};
+  const saved=await saveDocument(cleanDocument,body.sha);
   if(saved.error)return res.status(saved.status).json({error:saved.error});
   return res.status(200).json({ok:true,sha:saved.sha});
  }catch(error){
