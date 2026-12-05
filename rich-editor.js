@@ -2,7 +2,7 @@
 "use strict";
 
 const RICH_IDS=[
- "editPageTitle","editPageDescription","editClosing","editTitle","editChapter",
+ "editPageTitle","editPageDescription","editPageKicker","editClosing","editTitle","editChapter",
  "editIntro","editPoints","editOutro","editPreface"
 ];
 const RICH_INLINE=new Map([
@@ -126,10 +126,10 @@ function richEditorFor(id){
  if(!input||richEditors.has(id))return;
  const label=input.closest("label");
  if(!label)return;
- const limit=id==="editTitle"?200:id==="editPageTitle"?200:id==="editChapter"?160:id==="editPageDescription"?900:id==="editIntro"?2900:id==="editOutro"?2900:id==="editClosing"?1000:id==="editPreface"?2200:6000;
+ const limit=id==="editTitle"?200:id==="editPageTitle"?200:id==="editPageKicker"?250:id==="editChapter"?160:id==="editPageDescription"?900:id==="editIntro"?2900:id==="editOutro"?2900:id==="editClosing"?1000:id==="editPreface"?2200:6000;
  input.required=false;
  input.classList.add("rich-source");
- const host=document.createElement("div");host.className="rich-field";
+ const host=document.createElement("div");host.className="rich-field";host.dataset.field=id;
  const toolbar=document.createElement("div");
  toolbar.className="rich-toolbar";
  toolbar.setAttribute("role","toolbar");
@@ -139,7 +139,7 @@ function richEditorFor(id){
  surface.contentEditable="true";
  surface.setAttribute("role","textbox");
  surface.setAttribute("aria-label","Modifica "+(label.querySelector("span")?.textContent||id));
- surface.setAttribute("aria-multiline",(id==="editTitle"||id==="editPageTitle"||id==="editChapter")?"false":"true");
+ surface.setAttribute("aria-multiline",(id==="editTitle"||id==="editPageTitle"||id==="editPageKicker"||id==="editChapter")?"false":"true");
  surface.spellcheck=true;
  surface.dataset.placeholder=id==="editPoints"?"Scrivi un paragrafo per ogni riga…":"Scrivi qui il testo…";
  let savedRange=null;
@@ -218,7 +218,7 @@ function richEditorFor(id){
   document.execCommand("insertText",false,text);
   update();
  });
- if(["editTitle","editPageTitle","editChapter"].includes(id)){
+ if(["editTitle","editPageTitle","editPageKicker","editChapter"].includes(id)){
   surface.addEventListener("keydown",event=>{if(event.key==="Enter")event.preventDefault();});
  }
  // For section keyboard shortcuts, the existing listener is on the form.
