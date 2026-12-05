@@ -31,3 +31,9 @@ Backend: https://nightfall-regolamento-professori.vercel.app/
 - `index.html`: struttura del portale, delle schede, dei moduli e dei controlli.
 
 Per le distribuzioni manuali Vercel includere **tutti** i file sopra indicati, il percorso `club-scolastici/` e gli endpoint `api/` del repository, evitando di perdere le funzioni di Club e Orari. Nessuna modifica dell'interfaccia deve riscrivere il contenuto live del registro conservato in Vercel Blob.
+
+## Contatore visitatori
+
+Il riquadro «Visitatori» nel footer mostra un conteggio indicativo dei browser distinti che hanno aperto il sito **dall'attivazione del contatore**. Non ricostruisce le visite precedenti. Il frontend (`visitors.js`) genera e memorizza localmente un identificatore casuale per distinguere le visite dello stesso browser. Il backend (`api/visitors.js`) conserva nel Blob Store privato solo un hash SHA-256 dell'identificatore e il totale. Non salva nomi, account o indirizzi IP nel registro del contatore. Il conteggio è indicativo: cancellare i dati del browser o cambiare dispositivo può aumentarlo.
+
+Il contatore condivide il Blob Store già configurato in Vercel e non richiede token né password aggiuntive.
