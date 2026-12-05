@@ -11,6 +11,9 @@ const ALLOWED=new Set([
  'https://nightfall-regolamento-professori.vercel.app'
 ]);
 const LIMIT=12000;
+const ONLINE_WINDOW_MS=90*1000; // browser attivi negli ultimi 90 secondi
+const MAX_ACTIVE=4000;
+const HEARTBEAT_COALESCE_MS=12*1000;
 
 function cors(req,res){
  const origin=String(req.headers.origin||'');
@@ -32,13 +35,16 @@ function cors(req,res){
 }
 async function readCounter(){
  const item=await get(FILE,{access:'private',useCache:false});
- if(!item||item.statusCode!==200||!item.stream)return {total:0,hashes:[],etag:null};
+ if(!item||item.statusCode!==200||!item.stream)return {total:0,hashes:[],active:[],etag:null};
  const obj=JSON.parse(await new Response(item.stream).text());
  if(!Number.isSafeInteger(obj.total)||obj.total<0||!Array.isArray(obj.hashes))
   throw new Error('Dati contatore non validi');
  return {
   total:obj.total,
   hashes:obj.hashes.filter(x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x)).slice(-LIMIT),
+  active:(Array.isArray(obj.active)?obj.active:[])
+   .filter(x=>x&&typeof x.h==='string'&&/^[a-f0-9]{64}$/.test(x.h)&&Number.isSafeInteger(x.t))
+   .slice(-MAX_ACTIVE),
   etag:item.blob.etag
  };
 }
@@ -47,18 +53,33 @@ function isConflict(error){
   || /already exists|precondition|etag|conflict|overwrite|409|412/i.test(String(error?.message||''));
 }
 function pause(milliseconds){return new Promise(resolve=>setTimeout(resolve,milliseconds));}
+function activeNow(items,now){
+ return items.filter(x=>x.t>now-ONLINE_WINDOW_MS&&x.t<=now+2000);
+}
+function activeTotal(items,now){return new Set(activeNow(items,now).map(x=>x.h)).size;}
 async function register(id){
  const hash=crypto.createHash('sha256').update(id,'utf8').digest('hex');
  for(let attempt=0;attempt<9;attempt++){
   const previous=await readCounter();
-  if(previous.hashes.includes(hash))return {total:previous.total,counted:false};
-  const next={version:1,total:previous.total+1,hashes:[...previous.hashes,hash].slice(-LIMIT)};
+  const now=Date.now();
+  const active=activeNow(previous.active,now);
+  const known=previous.hashes.includes(hash);
+  const prior=active.find(x=>x.h===hash);
+  if(known&&prior&&now-prior.t<HEARTBEAT_COALESCE_MS)
+   return {total:previous.total,online:activeTotal(active,now),counted:false};
+  const nextActive=[...active.filter(x=>x.h!==hash),{h:hash,t:now}].slice(-MAX_ACTIVE);
+  const next={
+   version:2,
+   total:previous.total+(known?0:1),
+   hashes:known?previous.hashes:[...previous.hashes,hash].slice(-LIMIT),
+   active:nextActive
+  };
   try{
    const options={access:'private',addRandomSuffix:false,allowOverwrite:!!previous.etag,
      contentType:'application/json; charset=utf-8',cacheControlMaxAge:60};
    if(previous.etag)options.ifMatch=previous.etag;
    await put(FILE,JSON.stringify(next),options);
-   return {total:next.total,counted:true};
+   return {total:next.total,online:activeTotal(nextActive,now),counted:!known};
   }catch(error){
    if(!isConflict(error))throw error;
    await pause(40+attempt*35);
@@ -74,7 +95,7 @@ module.exports=async function(req,res){
  try{
   if(req.method==='GET'){
    const data=await readCounter();
-   return res.status(200).json({total:data.total,kind:'browser'});
+   return res.status(200).json({total:data.total,online:activeTotal(data.active,Date.now()),windowSeconds:90,kind:'browser'});
   }
   let body=req.body;
   if(typeof body==='string')try{body=JSON.parse(body)}catch{body=null}
