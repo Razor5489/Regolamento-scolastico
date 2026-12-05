@@ -62,17 +62,29 @@ async function saveDocument(document,expectedSha){
 // the two remaining documents or any other metadata (clubsPage, etc.).
 // Concurrent updates are protected by the Blob ETag precondition.
 async function migrateLegacyGuide(current){
- if(!current.document.pages.some(page=>page.id==='linee-guida'))return current;
- const document={...current.document,pages:current.document.pages.filter(page=>page.id!=='linee-guida')};
+ const original="Per Hogwarts e per la sicurezza della sua comunità.\nLa Presidenza · La Vicepresidenza";
+ const revised="Per Hogwarts e per la sicurezza della sua comunità.\nLa Presidenza · La Vicepresidenza · Il Corpo Docenti";
+ let changed=false;
+ const pages=current.document.pages.filter(page=>{
+  if(page.id==='linee-guida'){changed=true;return false;}
+  return true;
+ }).map(page=>{
+  // Only update the exact old signature; preserve any personalized edits.
+  if(page.id==='regolamento-scolastico' && page.closing===original){
+   changed=true;
+   return {...page,closing:revised};
+  }
+  return page;
+ });
+ if(!changed)return current;
+ const document={...current.document,pages};
  const saved=await saveDocument(document,current.sha);
  if(saved.error){
   if(saved.status===409){
    const latest=await readStored();
    if(latest)return migrateLegacyGuide(latest);
   }
-  // The retired section must never be shown in either public or admin responses.
-  // The next successful read/save will retry the persistent cleanup.
-  console.error('Migrazione linee guida:',saved.error);
+  console.error('Migrazione firma scolastica:',saved.error);
   return {document,sha:current.sha};
  }
  return {document,sha:saved.sha};
