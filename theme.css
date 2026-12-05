@@ -250,3 +250,37 @@ dialog::backdrop{background:#071d18c7;backdrop-filter:blur(3px)}
 .section-card .article-body .text-paragraph{font:400 15px/1.88 var(--sans)}
 .section-card .section-inner > .text-paragraph:first-of-type{margin-top:4px}
 @media(max-width:580px){.section-card .text-paragraph,.section-card .article-body .text-paragraph{font-size:14px;line-height:1.83}}
+
+/* Editor di formattazione per ogni campo del regolamento */
+.rich-source{display:none!important}
+.field:has(.rich-source){margin-bottom:5px}
+.rich-field{margin:0 0 17px;border:1px solid #d5ddd3;border-radius:10px;background:#fff;overflow:clip;box-shadow:0 2px 9px #223a2410}
+.rich-field:focus-within{border-color:#9cba9e;box-shadow:0 0 0 2px #b4cdb431}
+.rich-toolbar{position:relative;display:flex;gap:4px;align-items:center;flex-wrap:wrap;padding:7px 8px;background:#f0f3ed;border-bottom:1px solid #dfe6dd}
+.rich-tool,.rich-color,.rich-size{height:31px;min-width:31px;border:1px solid transparent;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#2c4b3b;font:600 13px/1 var(--sans);cursor:pointer}
+.rich-tool:hover,.rich-color:hover,.rich-size:hover{background:#e5eee7;border-color:#acc3ae}
+.rich-tool:focus-visible,.rich-size:focus-visible,.rich-color input:focus-visible{outline:2px solid #b38d4d}
+.rich-bold{font-weight:900}.rich-italic{font-style:italic}.rich-underline{text-decoration:underline}.rich-strike{text-decoration:line-through}
+.rich-tool.rich-clear{padding:0 8px;color:#7a6252}
+.rich-divider{width:1px;height:20px;background:#cbd6cc;margin:0 3px}
+.rich-color{gap:4px;padding:2px 4px;cursor:default;font-size:12px}
+.rich-color input{width:25px;height:25px;padding:0;border:0;background:transparent;cursor:pointer}
+.rich-color input::-webkit-color-swatch-wrapper{padding:1px}
+.rich-color input::-webkit-color-swatch{border:1px solid #bdc9bc;border-radius:4px}
+.rich-size{font-size:11px;width:104px;min-width:0;border:1px solid #d9e2d7;padding:0 6px}
+.rich-surface-wrap{padding:0;background:#fff}
+.rich-surface{min-height:84px;max-height:430px;overflow:auto;outline:none!important;white-space:pre-wrap;overflow-wrap:anywhere;padding:13px 15px;color:#293d31;background:transparent;font:14px/1.76 var(--sans);cursor:text}
+.rich-surface:empty:before{content:attr(data-placeholder);color:#97a59b;pointer-events:none}
+.rich-surface:focus{background:#fffefa}
+.rich-field[data-field="editPageTitle"] .rich-surface,
+.rich-field[data-field="editTitle"] .rich-surface,
+.rich-field[data-field="editPageKicker"] .rich-surface,
+.rich-field[data-field="editChapter"] .rich-surface{min-height:50px;max-height:160px;font-size:15px}
+.rich-field[data-field="editPoints"] .rich-surface,
+.rich-field[data-field="editIntro"] .rich-surface,
+.rich-field[data-field="editPreface"] .rich-surface{min-height:160px}
+.rich-counter{display:block;text-align:right;font:11px/1.4 var(--sans);color:#8a998e;padding:3px 11px 6px;background:#fff}
+.rich-counter.rich-overlimit{color:#ae3e32;font-weight:700}
+.rich-toolbar .rich-tool,.rich-toolbar .rich-size,.rich-toolbar .rich-color{flex-shrink:0}
+@media(max-width:580px){.rich-toolbar{gap:3px;padding:6px}.rich-color{font-size:11px}.rich-size{width:96px}.rich-surface{padding:12px;font-size:14px}}
+@media print{.rich-toolbar,.rich-field,.rich-source{display:none!important}}
