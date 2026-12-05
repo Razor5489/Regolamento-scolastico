@@ -77,7 +77,7 @@ dialog{border:1px solid #a68a58;background:#f7f0df;color:var(--ink);padding:0;wi
    <details class="editor-info-details"><summary>Modifica titolo, descrizione e firma finale</summary><div class="editor-card" style="border:0;box-shadow:none;padding:7px 0 12px"><h4>Intestazione del documento</h4>
     <form id="pageForm">
      <label class="field"><span>Titolo</span><input id="editPageTitle" required maxlength="180"></label>
-     <label class="field"><span>Sottotitolo / descrizione</span><textarea id="editPageDescription" maxlength="850"></textarea></label><label class="field" id="closingField" hidden><span>Formula conclusiva</span><textarea id="editClosing" maxlength="1000"></textarea></label>
+     <label class="field"><span>Sottotitolo / descrizione</span><textarea id="editPageDescription" maxlength="850"></textarea></label><label class="field"><span>Etichetta introduttiva del documento</span><input id="editPageKicker" maxlength="250" placeholder="Emanato dalla Presidenza di Hogwarts"></label><label class="field" id="closingField" hidden><span>Formula conclusiva</span><textarea id="editClosing" maxlength="1000"></textarea></label>
      <div class="actions"><button class="btn" type="submit">Salva intestazione nella bozza</button></div>
     </form>
    </div></details>
@@ -339,6 +339,7 @@ $("pageForm").onsubmit=event=>{
  if(!title) return;
  page.title=title;
  page.description=$("editPageDescription").value.trim();
+ page.kicker=$("editPageKicker").value.trim();
  if(editorPage==="regolamento-scolastico")page.closing=$("editClosing").value.trim();
  render();setStatus("Intestazione salvata nella bozza.");
 };
@@ -439,5 +440,6 @@ window.addEventListener("beforeunload",event=>{if(dirty()){event.preventDefault(
 })();
 </script>
 <script src="./ux.js"></script>
+<script src="./rich-editor.js"></script>
 </body>
 </html>
