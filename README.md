@@ -2,7 +2,7 @@
 
 Sito: https://razor5489.github.io/Regolamento-scolastico/
 
-Contiene il Regolamento Scolastico, il Regolamento Professori e le Linee guida di Hogwarts (1890).
+Contiene il Regolamento Scolastico, il Regolamento Professori di Hogwarts (1890).
 
 ## Gestione con password
 
