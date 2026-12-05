@@ -284,3 +284,6 @@ dialog::backdrop{background:#071d18c7;backdrop-filter:blur(3px)}
 .rich-toolbar .rich-tool,.rich-toolbar .rich-size,.rich-toolbar .rich-color{flex-shrink:0}
 @media(max-width:580px){.rich-toolbar{gap:3px;padding:6px}.rich-color{font-size:11px}.rich-size{width:96px}.rich-surface{padding:12px;font-size:14px}}
 @media print{.rich-toolbar,.rich-field,.rich-source{display:none!important}}
+
+/* Due sezioni di navigazione: entrambe accessibili anche da smartphone. */
+@media(max-width:580px){.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.tabs .tab:first-child{grid-column:auto}}
