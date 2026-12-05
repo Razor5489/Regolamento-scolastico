@@ -115,6 +115,7 @@ fillEditor = function(){
  $("editorPage").value=editorPage;
  $("editPageTitle").value=page.title;
  $("editPageDescription").value=page.description||"";
+ $("editPageKicker").value=page.kicker||"";
  $("editPreface").value=(editorPage==="regolamento-scolastico"?page.preface:state.preface)||"";
  $("closingField").hidden=editorPage!=="regolamento-scolastico";
  $("editClosing").value=page.closing||"";
