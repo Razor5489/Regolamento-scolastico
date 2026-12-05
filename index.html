@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#152b27">
-<meta name="description" content="Regolamento Scolastico di Hogwarts per Nightfall RP: norme per studenti e personale, regolamento professori e linee guida. Ambientazione 1890.">
+<meta name="description" content="Regolamento Scolastico di Hogwarts per Nightfall RP: norme per studenti e personale e regolamento professori. Ambientazione 1890.">
 <title>Regolamento Scolastico | Nightfall RP</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23152b27'/%3E%3Cpath d='M15 13h33v38H15z' fill='none' stroke='%23d5b879' stroke-width='3'/%3E%3Cpath d='M23 24h17M23 32h17M23 40h12' stroke='%23d5b879' stroke-width='2'/%3E%3C/svg%3E">
 <style>
@@ -34,7 +34,7 @@ dialog{border:1px solid #a68a58;background:#f7f0df;color:var(--ink);padding:0;wi
 </header>
 <section class="hero">
  <div class="hero-inner">
-  <div><div class="overline">Scuola di Magia e Stregoneria di Hogwarts · Anno 1890</div><h1>Regolamento<br><em>Scolastico.</em></h1><p>Norme, disciplina e linee guida per la comunità scolastica di Hogwarts: studenti, professori e personale, nel mondo di Nightfall Roleplay.</p></div>
+  <div><div class="overline">Scuola di Magia e Stregoneria di Hogwarts · Anno 1890</div><h1>Regolamento<br><em>Scolastico.</em></h1><p>Norme, disciplina e disposizioni per la comunità scolastica di Hogwarts: studenti, professori e personale, nel mondo di Nightfall Roleplay.</p></div>
   <div class="seal" aria-hidden="true"><svg viewBox="0 0 140 140" fill="none"><path d="M35 32c17-5 31-3 35 4 8-7 20-9 35-4v69c-14-5-27-3-35 5-7-8-20-10-35-5z" stroke="currentColor" stroke-width="3"/><path d="M70 37v69M44 49h17m-17 10h17m-17 10h17m18-20h17m-17 10h17m-17 10h17" stroke="currentColor" stroke-width="2"/><path d="m70 8 4 14 14 4-14 4-4 14-4-14-14-4 14-4z" fill="currentColor"/></svg></div>
  </div>
 </section>
@@ -48,7 +48,6 @@ dialog{border:1px solid #a68a58;background:#f7f0df;color:var(--ink);padding:0;wi
   <div class="tabs" role="tablist" aria-label="Documenti disponibili">
    <button id="tab-regolamento-scolastico" class="tab" type="button" role="tab" aria-selected="true">Regolamento scolastico</button>
    <button id="tab-regolamento" class="tab" type="button" role="tab" aria-selected="false">Regolamento professori</button>
-   <button id="tab-linee-guida" class="tab" type="button" role="tab" aria-selected="false">Linee guida</button>
   </div>
   <div class="tools">
    <label class="search-wrap"><svg class="search-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="search" class="search" type="search" placeholder="Cerca articolo o parola…" aria-label="Cerca nel documento"></label>
@@ -68,12 +67,12 @@ dialog{border:1px solid #a68a58;background:#f7f0df;color:var(--ink);padding:0;wi
  <div class="modal-head"><h2 id="adminHeading">Gestione dei regolamenti scolastici</h2><button id="closeAdmin" class="close" aria-label="Chiudi" type="button">×</button></div>
  <div class="modal-body">
   <section id="authGate" class="login-box">
-   <p>Inserisci la <strong>password di gestione</strong> per aggiungere, modificare o eliminare i capitoli del Regolamento e delle Linee guida.</p>
+   <p>Inserisci la <strong>password di gestione</strong> per aggiungere, modificare o eliminare i capitoli del Regolamento.</p>
    <form id="loginForm"><label class="field"><span>Password di gestione</span><input id="adminPassword" type="password" autocomplete="current-password" maxlength="256" required placeholder="Inserisci la password"></label><p class="help">La password viene verificata dal servizio protetto, non è pubblicata nel codice del sito e non viene salvata nel browser.</p><div class="actions"><button id="loginBtn" type="submit" class="btn primary">Accedi</button></div><p id="loginStatus" class="state" role="status"></p></form>
   </section>
     <section id="editorPanel" hidden>
    <div class="editor-header"><div><h3>Gestione dei documenti</h3><span class="success-hint">Seleziona un articolo, modifica il testo e salvalo nella bozza. Pubblica quando hai finito.</span></div><div class="actions"><button id="exportBtn" class="btn" type="button">Scarica backup</button><button id="logoutBtn" class="btn" type="button">Esci</button></div></div>
-   <label class="field editor-doc-select"><span>1 · Scegli il documento</span><select id="editorPage"><option value="regolamento-scolastico">Regolamento scolastico</option><option value="regolamento">Regolamento professori</option><option value="linee-guida">Linee guida</option></select></label>
+   <label class="field editor-doc-select"><span>1 · Scegli il documento</span><select id="editorPage"><option value="regolamento-scolastico">Regolamento scolastico</option><option value="regolamento">Regolamento professori</option></select></label>
    <details class="editor-info-details"><summary>Modifica titolo, descrizione e firma finale</summary><div class="editor-card" style="border:0;box-shadow:none;padding:7px 0 12px"><h4>Intestazione del documento</h4>
     <form id="pageForm">
      <label class="field"><span>Titolo</span><input id="editPageTitle" required maxlength="180"></label>
@@ -125,7 +124,7 @@ const pageById = id => state && state.pages.find(page => page.id === id);
 const dirty = () => state && published && JSON.stringify(state) !== JSON.stringify(published);
 function valid(content) {
  return content && content.version===1 && Array.isArray(content.pages) &&
-  ["regolamento","linee-guida","regolamento-scolastico"].every(id=>content.pages.some(p=>p.id===id && Array.isArray(p.sections) && p.sections.every(s=>typeof s.title==="string"&&typeof s.intro==="string"&&Array.isArray(s.points)&&s.points.every(v=>typeof v==="string"))));
+  ["regolamento","regolamento-scolastico"].every(id=>content.pages.some(p=>p.id===id && Array.isArray(p.sections) && p.sections.every(s=>typeof s.title==="string"&&typeof s.intro==="string"&&Array.isArray(s.points)&&s.points.every(v=>typeof v==="string"))));
 }
 function appendBlocks(target,value,className=""){
  if(!value)return;
@@ -156,7 +155,7 @@ function render(){
  $("loading").hidden=true;$("intro").hidden=false;
  $("introLabel").textContent=school?"Premessa · Presidenza di Hogwarts":"Premessa · Direzione Scolastica";
  $("preface").textContent=(school?page.preface:state.preface)||"";
- for(const id of ["regolamento","linee-guida","regolamento-scolastico"])
+ for(const id of ["regolamento","regolamento-scolastico"])
   $("tab-"+id).setAttribute("aria-selected",String(activePage===id));
  $("pageKicker").textContent=page.kicker||"";
  $("pageTitle").textContent=page.title;
@@ -301,7 +300,6 @@ function openManager() {
  else {$("loginStatus").textContent="";$("adminPassword").value="";}
 }
 $("tab-regolamento").onclick=()=>showPage("regolamento");
-$("tab-linee-guida").onclick=()=>showPage("linee-guida");
 $("tab-regolamento-scolastico").onclick=()=>showPage("regolamento-scolastico");
 $("search").oninput=render;
 $("printBtn").onclick=()=>window.print();
