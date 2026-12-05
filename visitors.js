@@ -36,7 +36,16 @@
    if(!response.ok)throw new Error('Conteggio non disponibile');
    show(await response.json());
   }catch{
-   if(onlineNote)onlineNote.textContent='Aggiornamento momentaneamente non disponibile';
+   // In caso di conflitto in scrittura, almeno il totale e l'ultima
+   // presenza conosciuta restano disponibili tramite lettura pubblica.
+   try{
+    const fallback=await fetch(api,{cache:'no-store'});
+    if(!fallback.ok)throw new Error('Dati non disponibili');
+    show(await fallback.json());
+    if(onlineNote)onlineNote.textContent='Stima degli ultimi 90 secondi';
+   }catch{
+    if(onlineNote)onlineNote.textContent='Aggiornamento temporaneamente non disponibile';
+   }
   }finally{busy=false;}
  }
  async function start(){
