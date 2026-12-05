@@ -40,7 +40,7 @@ function authorized(req) {
 }
 function validate(doc){
   if(!doc || doc.version!==1 || !Array.isArray(doc.pages) || doc.pages.length>8)return false;
-  return ['regolamento','linee-guida'].every(id=>doc.pages.some(page=>
+  return ['regolamento','regolamento-scolastico'].every(id=>doc.pages.some(page=>
     page.id===id && typeof page.title==='string' && page.title.length<=200 &&
     typeof page.description==='string' && page.description.length<=1000 &&
     Array.isArray(page.sections) && page.sections.length<=100 &&
