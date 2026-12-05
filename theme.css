@@ -298,3 +298,13 @@ footer{align-items:center}
 .visitor-number{font:750 22px/1.2 var(--sans);font-variant-numeric:tabular-nums;color:#f2d89d;min-width:2ch;text-align:right;padding-left:9px}
 @media(max-width:720px){footer{justify-content:center;text-align:center}.visitor-counter{order:-1;min-width:175px}}
 @media print{.visitor-counter{display:none!important}}
+
+/* Statistiche visitatori totali e online (ultimi 90 secondi). */
+.visitor-stats{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.visitor-stats .visitor-counter{flex:1 1 200px;max-width:320px}
+.visitor-live{border-color:#5d95684a}
+.visitor-live-dot{display:block;width:11px;height:11px;flex-shrink:0;border-radius:50%;background:#76d49a;box-shadow:0 0 0 4px #76d49a22}
+.visitor-live .visitor-number{color:#a1e2b9}
+@media(max-width:720px){.visitor-stats{order:-1;width:100%;justify-content:center}.visitor-stats .visitor-counter{min-width:190px}}
+@media(max-width:440px){.visitor-stats{display:grid;grid-template-columns:1fr;width:100%;max-width:350px}.visitor-stats .visitor-counter{width:100%;max-width:none}}
+@media print{.visitor-stats{display:none!important}}
