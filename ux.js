@@ -24,7 +24,7 @@ render = function(){
  $("loading").hidden=true;$("intro").hidden=false;
  $("introLabel").textContent=school?"Premessa · Presidenza di Hogwarts":"Premessa · Direzione Scolastica";
  richInto($("preface"),(school?page.preface:state.preface)||"");
- for(const id of ["regolamento","linee-guida","regolamento-scolastico"])
+ for(const id of ["regolamento","regolamento-scolastico"])
   $("tab-"+id).setAttribute("aria-selected",String(activePage===id));
  richInto($("pageKicker"),page.kicker||"");
  richInto($("pageTitle"),page.title);
