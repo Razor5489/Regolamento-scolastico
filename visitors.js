@@ -1,45 +1,70 @@
-/* Contatore visitatori Nightfall: conteggio indicativo di browser distinti.
-   Questo codice non richiede cookie e non comunica IP o dati personali. */
+/* Nightfall RP — visitatori totali e visitatori online stimati.
+   Online = browser con la pagina attiva negli ultimi 90 secondi.
+   Aggiornamento ogni 25 secondi mentre la scheda è visibile. */
 (function(){
  'use strict';
- const display=document.getElementById('visitorTotal');
- const note=document.getElementById('visitorNote');
- if(!display)return;
+ const totalEl=document.getElementById('visitorTotal');
+ const onlineEl=document.getElementById('visitorOnline');
+ const onlineNote=document.getElementById('visitorOnlineNote');
+ const totalNote=document.getElementById('visitorNote');
+ if(!totalEl||!onlineEl)return;
  const key='nightfall-regolamento-visitor-v1';
  const format=new Intl.NumberFormat('it-IT');
- function show(total){
-  if(Number.isSafeInteger(total)&&total>=0){
-   display.textContent=format.format(total);
-   display.closest('.visitor-counter')?.classList.add('visitor-ready');
+ const INTERVAL_MS=25000;
+ let api='',visitorId=null,busy=false;
+ function show(data){
+  if(Number.isSafeInteger(data.total)&&data.total>=0){
+   totalEl.textContent=format.format(data.total);
   }
+  if(Number.isSafeInteger(data.online)&&data.online>=0){
+   onlineEl.textContent=format.format(data.online);
+   if(onlineNote)onlineNote.textContent='Attivi negli ultimi 90 secondi';
+   onlineEl.closest('.visitor-counter')?.classList.add('visitor-ready');
+  }
+ }
+ async function refresh(){
+  if(!api||busy||document.visibilityState==='hidden')return;
+  busy=true;
+  try{
+   const options=visitorId?{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({visitorId}),
+    cache:'no-store'
+   }:{cache:'no-store'};
+   const response=await fetch(api,options);
+   if(!response.ok)throw new Error('Conteggio non disponibile');
+   show(await response.json());
+  }catch{
+   if(onlineNote)onlineNote.textContent='Aggiornamento momentaneamente non disponibile';
+  }finally{busy=false;}
  }
  async function start(){
   try{
    const response=await fetch('./config.json',{cache:'no-store'});
-   if(!response.ok)throw new Error('Config non disponibile');
+   if(!response.ok)throw new Error('Configurazione non disponibile');
    const config=await response.json();
-   if(typeof config.apiUrl!=='string'||!config.apiUrl.startsWith('https://'))throw new Error('Endpoint non configurato');
-   const api=config.apiUrl.replace(/\/+$/,'')+'/api/visitors';
-   const first=await fetch(api,{cache:'no-store'});
-   if(!first.ok)throw new Error('Contatore non disponibile');
-   show((await first.json()).total);
-   let id;
+   if(typeof config.apiUrl!=='string'||!config.apiUrl.startsWith('https://'))
+    throw new Error('Servizio non configurato');
+   api=config.apiUrl.replace(/\/+$/,'')+'/api/visitors';
    try{
-    id=localStorage.getItem(key);
-    if(!id&&globalThis.crypto?.randomUUID){
-     id=crypto.randomUUID();
-     localStorage.setItem(key,id);
+    visitorId=localStorage.getItem(key);
+    if(!visitorId&&globalThis.crypto?.randomUUID){
+     visitorId=crypto.randomUUID();
+     localStorage.setItem(key,visitorId);
     }
-   }catch{/* Se lo storage è bloccato, mostriamo solo il totale. */}
-   if(!id)return;
-   const update=await fetch(api,{
-    method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({visitorId:id}),cache:'no-store'
+   }catch{
+    // Con storage disabilitato la visita è identificata solo durante la sessione.
+    if(!visitorId&&globalThis.crypto?.randomUUID)visitorId=crypto.randomUUID();
+   }
+   await refresh();
+   window.setInterval(refresh,INTERVAL_MS);
+   document.addEventListener('visibilitychange',()=>{
+    if(document.visibilityState==='visible')refresh();
    });
-   if(update.ok)show((await update.json()).total);
   }catch{
-   if(note)note.textContent='Conteggio temporaneamente non disponibile';
-   if(display.textContent==='—')display.textContent='—';
+   if(totalNote)totalNote.textContent='Conteggio temporaneamente non disponibile';
+   if(onlineNote)onlineNote.textContent='Conteggio temporaneamente non disponibile';
   }
  }
  start();
