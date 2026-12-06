@@ -1,3 +1,6 @@
 {
-  "apiUrl": "https://nightfall-regolamento-professori.vercel.app"
+  "backend": "github",
+  "repository": "Razor5489/Regolamento-scolastico",
+  "branch": "main",
+  "saveFile": "regolamento.json"
 }
