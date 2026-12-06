@@ -1,45 +1,52 @@
 # NIGHTFALL RP — Regolamento Scolastico
 
-Sito: https://razor5489.github.io/Regolamento-scolastico/
+Sito pubblico: https://razor5489.github.io/Regolamento-scolastico/
 
-Contiene il Regolamento Scolastico, il Regolamento Professori di Hogwarts (1890).
+**Il Regolamento Scolastico ora utilizza esclusivamente GitHub per leggere e pubblicare gli articoli. Non utilizza Vercel per l'autenticazione, i salvataggi, il caricamento pubblico o la cronologia.**
 
-## Gestione con password
+## Contenuti recuperati
 
-Il pulsante "Gestisci regolamento" utilizza la password ADMIN_PASSWORD configurata come segreto Vercel. Le modifiche vengono pubblicate nell'archivio privato Vercel Blob, non tramite un token GitHub.
+La copia pubblicata in `regolamento.json` proviene dal documento originale recuperato il 6 dicembre 2026 dall'archivio privato Vercel Blob. Contiene il Regolamento Professori (8 sezioni), il Regolamento Scolastico (30 sezioni) e i campi aggiuntivi originari, incluso `clubsPage`.
 
-Per leggere i contenuti aggiornati il sito chiama /api/document-public. La modifica avviene tramite /api/document, protetta dalla password. Il servizio conserva le revisioni e verifica che nessuno abbia modificato contemporaneamente il documento.
+Backup originale verificato: https://github.com/Razor5489/Regolamento-scolastico/blob/salvataggio-recupero-2026-12-06/salvataggi/regolamento-originale-vercel-2026-12-05.json
 
-Il contenuto iniziale è importato una sola volta dal file regolamento.json del repository. Quel file rimane una copia pubblica di recupero, non la fonte dei salvataggi quotidiani. Dopo ogni salvataggio online basta ricaricare il sito per vedere gli aggiornamenti, senza attendere GitHub Pages.
+## Accesso e salvataggio senza Vercel
 
-## Configurazione Vercel
+Il sito è una pagina statica GitHub Pages; la lettura avviene via GitHub REST API, con ripiego su `regolamento.json` pubblicato da GitHub Pages.
 
-Variabili di ambiente richieste: ADMIN_PASSWORD e BLOB_READ_WRITE_TOKEN, mantenute private nelle impostazioni di Vercel.
+Il pulsante **Gestisci regolamento** utilizza un personal access token GitHub **fine-grained**, creato su https://github.com/settings/personal-access-tokens/new con:
 
-GITHUB_TOKEN non è più utilizzato dall'editor del regolamento.
+- Proprietario: account che dispone dell'accesso al repository;
+- Repository access: **Only select repositories → Razor5489/Regolamento-scolastico**;
+- Repository permissions: **Contents → Read and write**;
+- Scadenza limitata e rotazione periodica.
 
-Il progetto Vercel ospita anche gli endpoint di Club e Orari: conservarli in ogni successiva pubblicazione.
+Non utilizzare token già condivisi in chat; revocarli prima di crearne altri.
 
-Backend: https://nightfall-regolamento-professori.vercel.app/
+Il token viene usato dal browser per effettuare richieste a `https://api.github.com`, senza server intermedi. Non viene inserito nel repository, nei file HTML, nei parametri URL o nei log del sito.
 
-*Creato per NightFall da Razor.*
+Al primo accesso è possibile scegliere **Ricorda il token su questo dispositivo** e impostare una **password locale** di almeno 10 caratteri. Il token è cifrato nel browser con AES-GCM e chiave derivata tramite PBKDF2 (SHA-256, 280.000 iterazioni), poi memorizzato soltanto in locale. Alle visite successive, lo stesso dispositivo chiede quella password. Se questa opzione non viene scelta, il token rimane esclusivamente nella memoria della scheda e va reinserito dopo un aggiornamento o una nuova sessione.
 
-## Interfaccia aggiornata
+**La vecchia password `ADMIN_PASSWORD` di Vercel non serve più.** Su un dispositivo nuovo bisogna configurare un token valido; il segreto cifrato non viene condiviso automaticamente tra dispositivi. La password locale non sostituisce le autorizzazioni GitHub.
 
-- `theme.css`: veste grafica responsive, contrasto di lettura, pulsanti e form più chiari.
-- `ux.js`: articoli espandibili, apertura/chiusura di tutte le voci, ricerca rapida negli articoli del pannello, duplicazione e riordino, anteprima della bozza, protezione contro la perdita di testi non salvati, stampa con tutte le voci aperte.
-- `index.html`: struttura del portale, delle schede, dei moduli e dei controlli.
+Quando si preme **Pubblica online**, il sito legge la revisione GitHub attuale (SHA), rifiuta modifiche concorrenti e aggiorna direttamente `regolamento.json` sul ramo `main`. GitHub conserva la cronologia dei commit e GitHub Pages aggiorna il sito dopo la pubblicazione. Il file originale recuperato è stato mantenuto separatamente nel ramo di backup.
 
-Per le distribuzioni manuali Vercel includere **tutti** i file sopra indicati, il percorso `club-scolastici/` e gli endpoint `api/` del repository, evitando di perdere le funzioni di Club e Orari. Nessuna modifica dell'interfaccia deve riscrivere il contenuto live del registro conservato in Vercel Blob.
+È possibile anche usare **Scarica backup** per esportare la bozza prima di pubblicare.
 
-## Contatore visitatori
+## Statistiche visitatori
 
-Il riquadro «Visitatori» nel footer mostra un conteggio indicativo dei browser distinti che hanno aperto il sito **dall'attivazione del contatore**. Non ricostruisce le visite precedenti. Il frontend (`visitors.js`) genera e memorizza localmente un identificatore casuale per distinguere le visite dello stesso browser. Il backend (`api/visitors.js`) conserva nel Blob Store privato solo un hash SHA-256 dell'identificatore e il totale. Non salva nomi, account o indirizzi IP nel registro del contatore. Il conteggio è indicativo: cancellare i dati del browser o cambiare dispositivo può aumentarlo.
+Il contatore precedente dipendeva dal server Vercel e da scritture frequenti su Vercel Blob. È stato rimosso dalla pagina pubblica per rendere il Regolamento Scolastico interamente indipendente da Vercel. Il codice storico `visitors.js` e la directory `api/` possono restare nel repository come archivio ma **non vengono caricati dal sito GitHub Pages**.
 
-Il contatore condivide il Blob Store già configurato in Vercel e non richiede token né password aggiuntive.
+I siti separati di Orari e Club possono ancora avere integrazioni Vercel proprie; **questa migrazione riguarda solo il Regolamento Scolastico** e non altera i loro sistemi.
 
-## Visitatori online (aggiornamento automatico)
+## Manutenzione
 
-Il sito mostra anche «Visitatori online» accanto al totale. Il browser invia un segnale di attività ogni **25 secondi** se la scheda è visibile. Il server considera online i browser attivi negli ultimi **90 secondi** (stima: il conteggio può impiegare fino a 90 secondi per scendere dopo che una persona lascia la pagina). Più schede dello stesso browser vengono contate come un solo visitatore; non sono identificati utenti connessi.
+- `index.html`: interfaccia di lettura e gestione.
+- `github-storage.js`: accesso GitHub diretto, controllo revisioni, salvataggi e cifratura delle credenziali locali.
+- `ux.js`: gestione delle sezioni e delle bozze.
+- `rich-editor.js`: grassetto, corsivo, colori e formattazione.
+- `theme.css`: grafica responsive.
+- `regolamento.json`: **unica fonte ufficiale di contenuto**, pubblicata in GitHub.
+- `config.json`: metadati pubblici senza credenziali.
 
-Il backend `api/visitors.js` utilizza il medesimo archivio Vercel Blob del totale esistente, mantenendo una lista temporanea degli hash pseudonimi e delle ultime attività, con scadenza automatica al successivo aggiornamento. Il sito `visitors.js` mostra entrambi i numeri e si aggiorna senza ricaricare la pagina. Nessuna password aggiuntiva richiesta.
+Il sito richiede HTTPS, fornito da GitHub Pages, per la cifratura locale WebCrypto. Per verificare il corretto salvataggio è necessario effettuare un accesso con un token privato, provare una modifica e controllare il commit sul repository. Il collegamento GitHub API/browser e l'uso del token vanno testati nel browser reale dopo la pubblicazione.
