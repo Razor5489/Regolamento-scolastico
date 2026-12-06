@@ -50,3 +50,15 @@ I siti separati di Orari e Club possono ancora avere integrazioni Vercel proprie
 - `config.json`: metadati pubblici senza credenziali.
 
 Il sito richiede HTTPS, fornito da GitHub Pages, per la cifratura locale WebCrypto. Per verificare il corretto salvataggio è necessario effettuare un accesso con un token privato, provare una modifica e controllare il commit sul repository. Il collegamento GitHub API/browser e l'uso del token vanno testati nel browser reale dopo la pubblicazione.
+
+## Accesso riservato al pannello
+
+Il pulsante di gestione non compare nella navigazione pubblica. Chi deve amministrare apre il link diretto:
+
+`https://razor5489.github.io/Regolamento-scolastico/#presidenza`
+
+In alternativa, nella pagina del Regolamento, usa la scorciatoia `Ctrl+Alt+G` (non durante la digitazione in un campo).
+
+L'accesso riservato è soltanto un modo per **non mostrare il pannello al pubblico**: non è una misura di autenticazione e l'indirizzo può essere scoperto leggendo il codice. Per entrare nella gestione e salvare è sempre necessario un token GitHub valido con autorizzazione di scrittura sul repository. La password locale sblocca soltanto il token cifrato di quel dispositivo.
+
+Quando si chiude il pannello, il frammento `#presidenza` viene rimosso dalla barra degli indirizzi. Non divulgare il token e usa sempre un token con accesso al solo repository necessario.
