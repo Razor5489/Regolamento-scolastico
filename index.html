@@ -29,7 +29,7 @@ dialog{border:1px solid #a68a58;background:#f7f0df;color:var(--ink);padding:0;wi
    <svg class="brand-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M13 9h38v46H13z" stroke="currentColor" stroke-width="2"/><path d="M18 12v40M24 20h20M24 29h20M24 38h16M20 6h30" stroke="currentColor" stroke-width="2"/><path d="m47 6 4-4 4 4-4 4z" fill="currentColor"/></svg>
    <span><strong>NIGHTFALL</strong><small>REGOLAMENTO SCOLASTICO · 1890</small></span>
   </a>
-  <div class="header-actions"><a class="clubs-button manage" href="https://razor5489.github.io/Biblioteca-Nightfall/" target="_blank" rel="noopener noreferrer">Biblioteca di Hogwarts</a><a class="clubs-button" href="./club-scolastici/" aria-label="Apri il regolamento dei Club Scolastici">Regolamento Club</a><button id="manageBtn" class="manage" type="button">Gestisci regolamento</button></div>
+  <div class="header-actions"><a class="clubs-button manage" href="https://razor5489.github.io/Biblioteca-Nightfall/" target="_blank" rel="noopener noreferrer">Biblioteca di Hogwarts</a><a class="clubs-button" href="./club-scolastici/" aria-label="Apri il regolamento dei Club Scolastici">Regolamento Club</a></div>
  </div>
 </header>
 <section class="hero">
@@ -317,6 +317,7 @@ function moveSection(index,direction) {
  renderEditorList();render();setStatus("Ordine dei capitoli aggiornato nella bozza.");
 }
 function openManager() {
+ if($("adminDialog").open)return;
  if(!state) { $("error").hidden=false; $("error").textContent="Prima occorre caricare il documento.";return; }
  $("adminDialog").showModal();
  $("authGate").hidden=!!secret;
@@ -328,9 +329,24 @@ $("tab-regolamento").onclick=()=>showPage("regolamento");
 $("tab-regolamento-scolastico").onclick=()=>showPage("regolamento-scolastico");
 $("search").oninput=render;
 $("printBtn").onclick=()=>window.print();
-$("manageBtn").onclick=openManager;
+// L'accesso non compare nella navigazione pubblica.
+// La vera autorizzazione rimane esclusivamente il token GitHub.
+function reservedAccessRequested(){return window.location.hash==="#presidenza";}
+window.addEventListener("hashchange",()=>{
+ if(reservedAccessRequested())openManager();
+});
+window.addEventListener("keydown",event=>{
+ // Scorciatoia discreta Ctrl+Alt+G, senza interferire con i campi di testo.
+ if(!event.ctrlKey||!event.altKey||event.shiftKey||event.repeat||event.key.toLowerCase()!=="g")return;
+ const target=event.target;
+ if(target&&(["INPUT","TEXTAREA","SELECT"].includes(target.tagName)||target.isContentEditable))return;
+ event.preventDefault();openManager();
+});
 $("closeAdmin").onclick=()=>$("adminDialog").close();
-$("adminDialog").addEventListener("close",()=>{$("adminPassword").value="";$("localPass").value="";});
+$("adminDialog").addEventListener("close",()=>{
+ $("adminPassword").value="";$("localPass").value="";
+ if(reservedAccessRequested())history.replaceState(null,"",location.pathname+location.search);
+});
 $("rememberToken").onchange=()=>{
  $("localPassWrap").hidden=!$("rememberToken").checked;
  if(!$("rememberToken").checked)$("localPass").value="";
@@ -461,10 +477,11 @@ window.addEventListener("beforeunload",event=>{if(dirty()){event.preventDefault(
    $("syncWarning").hidden=false;
   }
   state=content;published=clone(content);render();
+  if(reservedAccessRequested())openManager();
  }catch(error){
   $("loading").hidden=true;$("error").hidden=false;
   $("error").textContent="Impossibile caricare il regolamento da GitHub: "+error.message;
-  $("manageBtn").disabled=true;
+  
  }
 })();
 
