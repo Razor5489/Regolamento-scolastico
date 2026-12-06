@@ -1,0 +1,635 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-05",
+  "school": "Scuola di Magia e Stregoneria di Hogwarts",
+  "era": "Anno 1890",
+  "preface": "Il ruolo di professore non si limita all’insegnamento di una materia, ma comprende la responsabilità di contribuire attivamente alla crescita degli studenti e alla qualità del Roleplay all’interno di Hogwarts. Ogni docente è tenuto a seguire le presenti disposizioni, garantendo serietà, collaborazione e rispetto nei confronti degli studenti e dei colleghi.",
+  "footer": "La Direzione Scolastica — Nightfall RP",
+  "pages": [
+    {
+      "id": "regolamento",
+      "label": "Regolamento",
+      "kicker": "Norme del Corpo Docenti",
+      "title": "Il regolamento dei professori",
+      "description": "Disposizioni organizzative e comportamentali per professori titolari e supplenti di Hogwarts. Il regolamento integra le norme generali di Nightfall RP.",
+      "sections": [
+        {
+          "id": "r-1",
+          "icon": "📜",
+          "title": "Ruolo e responsabilità",
+          "intro": "Il professore rappresenta la scuola e contribuisce alla qualità dell’esperienza Roleplay.",
+          "points": [
+            "Mantenere un comportamento rispettoso e coerente con il proprio incarico, tanto IC quanto OOC.",
+            "Rispettare la lore del server, l’ambientazione del 1890 e la Riforma Hawthorne.",
+            "Non utilizzare l’autorità del ruolo per ottenere vantaggi impropri o limitare ingiustificatamente il gioco altrui."
+          ]
+        },
+        {
+          "id": "r-2",
+          "icon": "🕰️",
+          "title": "Presenza, puntualità e sostituzioni",
+          "intro": "L’affidabilità dei docenti permette agli studenti di seguire un percorso didattico continuativo.",
+          "points": [
+            "Rispettare il calendario scolastico e gli impegni assunti.",
+            "Segnalare tempestivamente ritardi, assenze e impossibilità a svolgere una lezione.",
+            "Collaborare, quando possibile, all’organizzazione delle supplenze."
+          ]
+        },
+        {
+          "id": "r-3",
+          "icon": "📢",
+          "title": "Svolgimento e avvio delle lezioni",
+          "intro": "Gli orari devono restare coordinati tra tutte le Case.",
+          "points": [
+            "Ogni lezione dura 15 minuti; tra una lezione e la successiva sono previsti 10 minuti per gli spostamenti.",
+            "Prima di annunciare la lezione, il docente deve trovarsi nell’aula prevista.",
+            "L’avvio deve essere comunicato obbligatoriamente con /sonoruslezione, separatamente per ciascuna Casa coinvolta."
+          ]
+        },
+        {
+          "id": "r-4",
+          "icon": "📚",
+          "title": "Preparazione e contenuti didattici",
+          "intro": "Le lezioni devono essere credibili, accessibili e adatte al percorso degli studenti.",
+          "points": [
+            "Preparare in anticipo gli argomenti e proporre spiegazioni comprensibili e coinvolgenti.",
+            "Rispettare la progressione delle conoscenze magiche senza attribuire agli studenti capacità avanzate non giustificate.",
+            "Favorire la partecipazione attiva evitando lezioni composte soltanto da monologhi."
+          ]
+        },
+        {
+          "id": "r-5",
+          "icon": "🎭",
+          "title": "Condotta RP e gestione degli studenti",
+          "intro": "La disciplina scolastica si esercita nel rispetto delle regole del Roleplay.",
+          "points": [
+            "Distinguere sempre gli eventi IC dalle questioni OOC.",
+            "Evitare Metagame, Powergame, favoritismi e abusi di autorità.",
+            "Motivare richiami e punizioni IC con fatti accaduti realmente in Roleplay; le questioni OOC vanno gestite nei canali appropriati."
+          ]
+        },
+        {
+          "id": "r-6",
+          "icon": "🏆",
+          "title": "Punti Casa",
+          "intro": "L’assegnazione dei punti deve premiare il merito e non le preferenze personali.",
+          "points": [
+            "Assegnare punti in modo chiaro, equo e coerente, con una motivazione valida.",
+            "Premiare impegno, partecipazione, comportamento e iniziative meritevoli.",
+            "È vietato attribuire punti arbitrariamente o favorire una Casa. Il massimo assegnabile è di 10 punti per singola Casa."
+          ]
+        },
+        {
+          "id": "r-7",
+          "icon": "🤝",
+          "title": "Collaborazione e iniziative",
+          "intro": "Il Corpo Docenti opera in maniera coordinata, nel rispetto delle responsabilità di ciascuno.",
+          "points": [
+            "Collaborare con i colleghi, i supplenti e la Direzione Scolastica.",
+            "Concordare con lo Staff eventi straordinari, ricompense particolari o iniziative che incidano significativamente sul gioco.",
+            "Evitare di imporre ad altri personaggi esiti o conseguenze non concordati."
+          ]
+        },
+        {
+          "id": "r-8",
+          "icon": "⚖️",
+          "title": "Inosservanze e provvedimenti",
+          "intro": "Le eventuali problematiche saranno esaminate secondo la loro gravità e frequenza.",
+          "points": [
+            "Assenze ripetute senza comunicazione, violazioni delle disposizioni o comportamenti scorretti possono essere valutati dalla Direzione Scolastica e dallo Staff.",
+            "In base ai casi possono essere adottati richiami, sospensioni o rimozioni dall’incarico.",
+            "Le presenti disposizioni si applicano sia ai docenti titolari sia ai professori supplenti."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "regolamento-scolastico",
+      "label": "Regolamento scolastico",
+      "kicker": "Emanato dalla Presidenza di Hogwarts · Applicabile a tutti gli studenti e membri del personale scolastico",
+      "title": "Regolamento Interno Scolastico",
+      "description": "Norme di comportamento, disciplina e convivenza per l’intera comunità scolastica di Hogwarts.",
+      "preface": "Il presente Regolamento Interno disciplina la vita scolastica all'interno di Hogwarts, stabilendo norme di comportamento, disciplina e convivenza necessarie a garantire un ambiente sicuro, ordinato e rispettoso.\n\nLe disposizioni relative alla disciplina e alle sanzioni contenute nel presente regolamento sono rivolte principalmente agli studenti. Il personale scolastico è tenuto a rispettare i propri obblighi professionali e le disposizioni della Presidenza, secondo le procedure previste per il proprio ruolo.\n\nOgni studente è tenuto a conoscere e rispettare il presente regolamento. L'ignoranza delle norme non costituisce giustificazione per la loro violazione.\n\nIl rispetto delle regole costituisce parte integrante della formazione di ogni giovane strega e mago.",
+      "closing": "Per Hogwarts e per la sicurezza della sua comunità.\nLa Presidenza · La Vicepresidenza · Il Corpo Docenti",
+      "sections": [
+        {
+          "id": "s-art-01",
+          "icon": "📜",
+          "title": "Art. 1 — Autorità scolastica",
+          "intro": "<span style=\"font-size: 16px;\"><strong>LA COMUNITA' SCOLASTICA DI HOGWARTS E' ORGANIZZATA SECONDO IL SEGUENTE ORDINE GERARCHICO:</strong></span>",
+          "points": [
+            "Preside  → Vicepreside → Docenti → Caposcuola e Prefetti → Studenti"
+          ],
+          "chapter": "I — GERARCHIA SCOLASTICA",
+          "outro": "Ogni membro della scuola è tenuto a rispettare le disposizioni impartite dalle autorità scolastiche competenti."
+        },
+        {
+          "id": "s-art-02",
+          "icon": "📜",
+          "title": "Art. 2 — Preside e Vicepreside",
+          "intro": "",
+          "points": [
+            "<strong><span style=\"font-size: 16px;\">IL PRESIDE</span></strong>",
+            "Il Preside rappresenta la massima autorità della Scuola di Magia e Stregoneria di Hogwarts ed è responsabile della direzione generale dell’istituto, della sua organizzazione, della sicurezza e del mantenimento dell’ordine scolastico.",
+            "Esercita l’autorità amministrativa, organizzativa e disciplinare nei confronti di tutti gli studenti e del personale scolastico, garantendo la corretta applicazione del regolamento interno e il regolare svolgimento delle attività didattiche.",
+            "Il Preside ha facoltà di emanare disposizioni, introdurre o modificare norme del regolamento scolastico, convocare studenti e membri del personale, conferire o revocare incarichi, adottare provvedimenti disciplinari e predisporre misure straordinarie qualora le circostanze lo rendano necessario.",
+            "È altresì responsabile della supervisione del corpo docente, della qualità dell’insegnamento e del corretto adempimento degli obblighi professionali da parte del personale scolastico.",
+            "Al Preside spetta l’ultima parola sulle controversie interne, sulle decisioni amministrative e sui provvedimenti disciplinari di particolare gravità. Le sue disposizioni sono vincolanti per tutti i membri dell’istituto, nel rispetto delle normative ministeriali vigenti.",
+            "<strong><span style=\"font-size: 16px;\">IL VICEPRESIDE</span></strong>",
+            "Il Vicepreside rappresenta la seconda autorità gerarchica dell’istituto e collabora direttamente con il Preside, supportandone l’attività amministrativa, organizzativa e disciplinare.",
+            "Vigila sul rispetto del regolamento scolastico, sul comportamento degli studenti e del personale, sul mantenimento dell’ordine e sul corretto svolgimento delle attività didattiche.",
+            "È autorizzato a intervenire nelle controversie interne, convocare studenti e membri del personale scolastico, impartire disposizioni organizzative e adottare provvedimenti disciplinari nell’ambito delle proprie competenze.",
+            "In assenza del Preside, il Vicepreside ne assume temporaneamente le funzioni necessarie alla gestione ordinaria dell’istituto, garantendo la continuità delle attività scolastiche e intervenendo nelle situazioni che richiedano decisioni immediate.",
+            "Le modifiche al regolamento scolastico, le nomine e le revoche degli incarichi, le espulsioni, i provvedimenti disciplinari di particolare gravità e le decisioni di carattere straordinario rimangono di esclusiva competenza del Preside, salvo espressa delega da parte dello stesso.",
+            "Il Vicepreside è tenuto a informare tempestivamente il Preside delle decisioni assunte in sua assenza, dei provvedimenti adottati e di qualsiasi circostanza rilevante per la sicurezza, la disciplina e il regolare funzionamento dell’istituto.",
+            "Nell’esercizio delle proprie funzioni, il Vicepreside non può annullare, modificare o contraddire autonomamente le disposizioni emanate dal Preside."
+          ],
+          "chapter": "I — GERARCHIA SCOLASTICA",
+          "outro": ""
+        },
+        {
+          "id": "s-art-03",
+          "chapter": "I — GERARCHIA SCOLASTICA",
+          "icon": "📜",
+          "title": "Art. 3 — Corpo docente e rappresentanti degli studenti",
+          "intro": "",
+          "points": [
+            "<span style=\"font-size: 16px;\"><strong>I Docenti</strong></span>",
+            "I Docenti sono responsabili della formazione degli studenti, dello svolgimento delle lezioni e del mantenimento dell’ordine scolastico. Possono impartire disposizioni, assegnare o sottrarre punti alle Case e adottare provvedimenti disciplinari nei limiti delle proprie competenze. Rispondono direttamente alla Presidenza.",
+            "<strong><span style=\"font-size: 16px;\">I Caposcuola</span></strong>",
+            "I Caposcuola rappresentano la massima autorità della gerarchia studentesca e rispondono direttamente alla Presidenza e al personale docente.",
+            "A differenza dei Prefetti, esercitano le proprie funzioni nei confronti degli studenti di tutte le Case, senza distinzione di appartenenza.",
+            "Sono incaricati di coordinare e supervisionare l’operato dei Prefetti, favorire la collaborazione tra le Case, mediare nelle controversie studentesche e segnalare alla Presidenza eventuali problematiche disciplinari.",
+            "Possono impartire ai Prefetti disposizioni organizzative inerenti ai loro incarichi, purché conformi al regolamento scolastico.",
+            "<u>Limiti dell’autorità dei Prefetti e dei Caposcuola</u>",
+            "Ai Prefetti e ai Caposcuola è severamente vietato:",
+            "- Assegnare o sottrarre punti alle Case.",
+            "- Ritirare o sequestrare bacchette e oggetti personali.",
+            "- Assegnare detenzioni o altre sanzioni disciplinari.",
+            "- Sospendere gli studenti dalle lezioni o dalle attività scolastiche.",
+            "- Utilizzare la magia per imporre la propria autorità.",
+            "- Minacciare, intimidire, umiliare o aggredire altri studenti.",
+            "- Trattenere uno studente contro la sua volontà.",
+            "- Perquisire studenti, effetti personali o dormitori.",
+            "- Autorizzare l’accesso ad aree riservate o proibite.",
+            "- Concedere deroghe al regolamento scolastico.",
+            "- Impartire ordini per finalità personali.",
+            "- Annullare, modificare o contraddire le disposizioni del personale scolastico.",
+            "I Capi Scuola insieme ai Prefetti, in caso di necessità e al fine di tutelare la sicurezza e l'incolumità degli studenti, sono autorizzati a impartire disposizioni vincolanti riguardanti gli spostamenti, la permanenza o l'allontanamento da determinate aree del castello e delle sue pertinenze.",
+            "Gli studenti sono tenuti a rispettare tali disposizioni, purché siano motivate da effettive esigenze di sicurezza e non siano in contrasto con le direttive del corpo docente, della Vicepresidenza o della Presidenza.",
+            "Tale autorità non potrà essere esercitata arbitrariamente, per motivazioni personali o quale forma di punizione. Eventuali rifiuti di ottemperare alle disposizioni dovranno essere tempestivamente segnalati al corpo docente, senza che i Capi Scuola/Prefetti ricorrano autonomamente alla coercizione fisica, magica o all'applicazione di sanzioni disciplinari.",
+            "Tutte le funzioni dei prefetti.",
+            "<span style=\"font-size: 16px;\"><strong>I Prefetti</strong></span>",
+            "I Prefetti sono studenti incaricati dalla Presidenza di collaborare con il personale scolastico nel mantenimento dell’ordine, della disciplina e del rispetto del regolamento.",
+            "Esercitano le proprie funzioni principalmente nei confronti degli studenti della propria Casa, rappresentando un punto di riferimento per questi ultimi e favorendo una corretta convivenza all’interno dell’istituto.",
+            "Il ruolo di Prefetto non conferisce la medesima autorità del personale docente, né esonera dal rispetto del regolamento scolastico.",
+            "<u>Nell’esercizio delle proprie funzioni, i Prefetti sono autorizzati a:</u>",
+            "- Richiamare verbalmente gli studenti indisciplinati.",
+            "- Invitare gli studenti a cessare comportamenti contrari al regolamento.",
+            "- Vigilare sul rispetto del coprifuoco se presente.",
+            "- Mediare nelle controversie di lieve entità.",
+            "- Accompagnare gli studenti presso un Docente o la Presidenza.",
+            "- Segnalare le infrazioni al personale scolastico.",
+            "- Sorvegliare le sale comuni e i dormitori della propria Casa.",
+            "- Assistere gli studenti in difficoltà, favorendone l’integrazione.",
+            "- Richiedere l’intervento del personale scolastico in situazioni che esulano dalle proprie competenze.",
+            "I Prefetti, in caso di necessità e al fine di tutelare la sicurezza e l'incolumità degli studenti, sono autorizzati a impartire disposizioni vincolanti riguardanti gli spostamenti, la permanenza o l'allontanamento da determinate aree del castello e delle sue pertinenze.",
+            "Gli studenti sono tenuti a rispettare tali disposizioni, purché siano motivate da effettive esigenze di sicurezza e non siano in contrasto con le direttive del corpo docente, della Vicepresidenza o della Presidenza.",
+            "Tale autorità non potrà essere esercitata arbitrariamente, per motivazioni personali o quale forma di punizione. Eventuali rifiuti di ottemperare alle disposizioni dovranno essere tempestivamente segnalati al corpo docente, senza che i Prefetti ricorrano autonomamente alla coercizione fisica, magica o all'applicazione di sanzioni disciplinari.",
+            "<span style=\"font-size: 16px;\"><strong>Gli Studenti</strong></span>",
+            "Gli Studenti sono tenuti a rispettare il regolamento scolastico, la gerarchia dell’istituto e le disposizioni impartite dalle autorità scolastiche. Devono mantenere un comportamento educato, disciplinato e rispettoso nei confronti di tutti i membri dell’istituto."
+          ],
+          "outro": ""
+        },
+        {
+          "id": "s-art-04",
+          "icon": "📜",
+          "title": "Art. 4 — Rispetto della comunità scolastica",
+          "intro": "<strong><span style=\"font-size: 16px;\">OGNI MEMBRO DELLA COMUNITA' SCOLASTICA E' TENUTO A RISPETTARE TUTTI GLI APPARTENENTI ALL'ISTITUTO.</span></strong>",
+          "points": [],
+          "chapter": "II — NORME GENERALI DI COMPORTAMENTO",
+          "outro": "<strong><span style=\"font-size: 16px;\">CONDOTTA E RISPETTO RECIPROCO</span></strong>\nOgni membro della comunità scolastica è tenuto a mantenere un comportamento educato, rispettoso e decoroso nei confronti di Studenti, Prefetti, Caposcuola, Docenti, Personale scolastico, Vicepreside e Preside, indipendentemente dal ruolo ricoperto e dalla Casa di appartenenza.\n\nSono severamente vietati insulti, provocazioni, minacce, discriminazioni, intimidazioni e qualsiasi comportamento volto a umiliare, denigrare o arrecare pregiudizio alla dignità altrui.\n\n<strong><span style=\"font-size: 16px;\">ABBIGLIAMENTO SCOLASTICO</span></strong>\nAll’interno delle mura scolastiche, tutti gli studenti sono tenuti a indossare obbligatoriamente la toga della propria Casa di appartenenza, mantenendo un abbigliamento decoroso e consono all’ambiente scolastico.\n\nEventuali deroghe potranno essere autorizzate esclusivamente dal personale scolastico per particolari attività didattiche, eventi o circostanze straordinarie.\n\nIl mancato rispetto delle suddette disposizioni comporterà l’applicazione di provvedimenti disciplinari proporzionati alla gravità dell’infrazione e all’eventuale recidività."
+        },
+        {
+          "id": "s-art-05",
+          "chapter": "II — NORME GENERALI DI COMPORTAMENTO",
+          "icon": "📜",
+          "title": "Art. 5 — Comportamento durante le lezioni",
+          "intro": "<strong><span style=\"font-size: 16px;\">COMPORTAMENTO DURANTE LE LEZIONI</span></strong>",
+          "points": [
+            "Durante le attività didattiche, gli studenti sono tenuti a mantenere un comportamento ordinato e diligente, rispettare le indicazioni del Docente, prestare attenzione alla spiegazione e garantire il regolare svolgimento della lezione.",
+            "È vietato interrompere volontariamente la lezione, disturbare i compagni, utilizzare la magia senza autorizzazione del Docente e danneggiare o utilizzare impropriamente il materiale scolastico.",
+            "Il Docente esercita piena autorità all’interno della propria aula ed è autorizzato a richiamare e, qualora lo ritenga necessario, allontanare lo studente che assuma un comportamento indisciplinato o comprometta il regolare svolgimento dell’attività didattica.",
+            "L’allontanamento dall’aula comporta la perdita della lezione in corso e dell’eventuale apprendimento dell’incantesimo previsto dalla stessa. Lo studente non potrà pretendere di essere riammesso in aula o di ricevere l’incantesimo successivamente.",
+            "In caso di comportamenti particolarmente gravi o reiterati, il Docente potrà segnalare l’accaduto alla Presidenza per l’adozione di ulteriori provvedimenti disciplinari."
+          ],
+          "outro": ""
+        },
+        {
+          "id": "s-art-06",
+          "chapter": "II — NORME GENERALI DI COMPORTAMENTO",
+          "icon": "📜",
+          "title": "Art. 6 — Presenza e partecipazione",
+          "intro": "<strong><span style=\"font-size: 16px;\">FREQUENZA SCOLASTICA E ASSENZE</span></strong>",
+          "points": [
+            "Gli studenti sono tenuti a partecipare regolarmente alle lezioni e alle attività didattiche previste dal proprio anno scolastico, garantendo costanza, impegno e partecipazione al percorso formativo.",
+            "Eventuali assenze dovranno essere opportunamente giustificate. Le assenze ripetute e ingiustificate saranno segnalate al Corpo Docenti e alla Presidenza, che provvederanno a valutare la situazione e ad adottare eventuali provvedimenti disciplinari.",
+            "In caso di assenze prolungate, reiterate e prive di valide giustificazioni, la Presidenza potrà disporre la mancata promozione all’anno scolastico successivo o, nei casi di maggiore gravità, l’espulsione definitiva dall’istituto."
+          ],
+          "outro": ""
+        },
+        {
+          "id": "s-art-07",
+          "chapter": "III — ORDINE E DISCIPLINA",
+          "icon": "📜",
+          "title": "Art. 7 — Rispetto delle disposizioni",
+          "intro": "<strong><span style=\"font-size: 16px;\">RISPETTO DELLE DISPOSIZIONI E DELL'AUTORIA' SCOLASTICA</span></strong>",
+          "points": [
+            "Gli studenti sono tenuti a rispettare le disposizioni impartite dalla Presidenza e dal personale scolastico, nell’ambito delle rispettive competenze, al fine di garantire la sicurezza, il mantenimento dell’ordine, la disciplina e il regolare svolgimento della vita scolastica.",
+            "Il rifiuto deliberato di eseguire una disposizione, l’insubordinazione e qualsiasi comportamento volto a ostacolare l’esercizio dell’autorità scolastica costituiscono infrazione disciplinare.",
+            "Eventuali contestazioni dovranno essere presentate nelle sedi opportune, con educazione e rispetto della gerarchia scolastica.",
+            "Il mancato rispetto delle disposizioni comporterà l’applicazione di provvedimenti disciplinari proporzionati alla gravità dell’infrazione e all’eventuale recidività dello studente."
+          ],
+          "outro": ""
+        },
+        {
+          "id": "s-art-08",
+          "chapter": "III — ORDINE E DISCIPLINA",
+          "icon": "📜",
+          "title": "Art. 8 — Condotta fuori dalle lezioni",
+          "intro": "<strong><span style=\"font-size: 16px;\">COMPORTAMENTO AL DI FUORI DELLE LEZIONI</span></strong>",
+          "points": [
+            "Gli studenti sono tenuti a mantenere un comportamento conforme al regolamento scolastico anche al di fuori delle aule, durante i momenti di svago, nelle sale comuni, nei corridoi e in tutti gli ambienti di pertinenza dell’istituto.",
+            "Il termine delle attività didattiche non esonera gli studenti dal rispetto delle norme scolastiche, delle disposizioni del personale e della disciplina generale.",
+            "È severamente vietato il lancio di incantesimi all’interno delle mura scolastiche al di fuori delle attività didattiche, salvo espressa autorizzazione del personale scolastico.",
+            "Il provvedimento disciplinare minimo previsto per il lancio di incantesimi non autorizzati è il ritiro della bacchetta dello studente. La durata del provvedimento sarà stabilita in relazione alla gravità dell’infrazione, alle circostanze e all’eventuale recidività.",
+            "Qualora l’utilizzo improprio della magia arrechi danni a persone, oggetti o strutture scolastiche, potranno essere adottati ulteriori provvedimenti disciplinari, sino all’espulsione dall’istituto nei casi di particolare gravità."
+          ],
+          "outro": ""
+        },
+        {
+          "id": "s-art-09",
+          "chapter": "IV — UTILIZZO DELLA MAGIA",
+          "icon": "📜",
+          "title": "Art. 9 — Uso responsabile della magia",
+          "intro": "<span style=\"font-size: 16px;\"><strong>UTILIZZO RESPONSABILE DELLA MAGIA</strong></span>",
+          "points": [
+            "La magia deve essere utilizzata con responsabilità, prudenza e consapevolezza, nel rispetto degli insegnamenti ricevuti e delle disposizioni previste dal regolamento scolastico.",
+            "È severamente vietato rivolgere incantesimi contro altri studenti o membri della comunità scolastica, fatta eccezione per le attività didattiche e le esercitazioni espressamente autorizzate, le situazioni di legittima difesa e le circostanze di emergenza nelle quali l’intervento magico risulti necessario per tutelare la propria incolumità o quella altrui.",
+            "Anche nelle circostanze sopra indicate, l’utilizzo della magia dovrà essere proporzionato alla situazione, evitando reazioni eccessive o ingiustificate. La legittima difesa non potrà essere invocata per giustificare vendette, ritorsioni o aggressioni volontarie.",
+            "L’utilizzo improprio o non autorizzato della magia costituisce infrazione disciplinare e comporta, come provvedimento minimo, il ritiro della bacchetta.",
+            "In relazione alla natura dell’incantesimo, alla gravità della condotta, alle conseguenze provocate e all’eventuale recidività, la Presidenza potrà adottare ulteriori provvedimenti disciplinari, sino all’espulsione definitiva dall’istituto."
+          ],
+          "outro": ""
+        },
+        {
+          "id": "s-art-10",
+          "chapter": "IV — UTILIZZO DELLA MAGIA",
+          "icon": "📜",
+          "title": "Art. 10 — Duelli",
+          "intro": "<span style=\"font-size: 16px;\"><strong>DISCIPLINA E REGOLAMENTAZIONE DEI DUELLI</strong></span>",
+          "points": [
+            "I duelli tra studenti sono consentiti esclusivamente durante attività didattiche, esercitazioni o iniziative espressamente autorizzate dal personale scolastico, nelle aree appositamente designate e nel rispetto delle disposizioni impartite.",
+            "È severamente vietato organizzare o prendere parte a duelli improvvisati nei corridoi, nei dormitori, nelle sale comuni e in qualsiasi altra area non autorizzata dell’istituto.",
+            "Durante i duelli autorizzati, gli studenti sono tenuti a rispettare le norme di sicurezza, utilizzare esclusivamente gli incantesimi consentiti e interrompere immediatamente il combattimento qualora venga ordinato dal personale scolastico.",
+            "La partecipazione a duelli non autorizzati comporta, come provvedimento disciplinare minimo, il ritiro della bacchetta. Ulteriori sanzioni potranno essere applicate in relazione alla gravità dell’infrazione, agli eventuali danni provocati e alla recidività degli studenti coinvolti."
+          ],
+          "outro": ""
+        },
+        {
+          "id": "s-art-11",
+          "chapter": "IV — UTILIZZO DELLA MAGIA",
+          "icon": "📜",
+          "title": "Art. 11 — Magia oscura",
+          "intro": "<span style=\"font-size: 16px;\"><strong>DIVIETO DI UTILIZZO E ADESIONE ALLA MAGIA OSCURA</strong></span>",
+          "points": [
+            "L’utilizzo, la pratica, la diffusione e la promozione della Magia Oscura sono severamente vietati all’interno della Scuola di Magia e Stregoneria di Hogwarts. Il suo studio è consentito esclusivamente nell’ambito delle attività didattiche espressamente autorizzate, con finalità puramente conoscitive, preventive e difensive.",
+            "È categoricamente vietato utilizzare incantesimi, maledizioni o pratiche riconducibili alla Magia Oscura contro studenti, membri del personale scolastico o qualsiasi altra persona, indipendentemente dalle motivazioni addotte.",
+            "Per adesione alla Magia Oscura non si intende esclusivamente la sua pratica, bensì anche la manifestazione di un evidente fascino nei confronti delle arti oscure, l’esaltazione della crudeltà, la glorificazione della morte e della sofferenza altrui, il compiacimento dinanzi a simili eventi, nonché la volontà di perseguire conoscenze magiche finalizzate a nuocere, dominare o privare altri individui della propria libertà.",
+            "La semplice curiosità accademica, purché circoscritta alle finalità didattiche, non costituisce di per sé adesione alla Magia Oscura.",
+            "Qualunque studente del quale venga accertata l’adesione alla Magia Oscura sarà immediatamente allontanato dall’istituto, sottoposto al ritiro della bacchetta ed espulso definitivamente dalla scuola. Qualora le circostanze lo rendano necessario, la Presidenza provvederà inoltre a segnalare il soggetto alle competenti autorità del Ministero della Magia.",
+            "È altresì fatto obbligo a ogni membro della comunità scolastica di segnalare tempestivamente alla Presidenza eventuali comportamenti, dichiarazioni o attività riconducibili alla Magia Oscura. L’occultamento volontario, il favoreggiamento e la complicità saranno considerati infrazioni disciplinari di estrema gravità.",
+            "La Presidenza adotta una politica di tolleranza zero nei confronti della Magia Oscura e di qualsiasi condotta che ne promuova, giustifichi o favorisca la diffusione."
+          ],
+          "outro": ""
+        },
+        {
+          "id": "s-art-12",
+          "chapter": "V — AREE DEL CASTELLO",
+          "icon": "📜",
+          "title": "Art. 12 — Aree riservate",
+          "intro": "<span style=\"font-size: 16px;\"><strong>ACCESSO ALLE AREE RISERVATE E PROIBITE</strong></span>",
+          "points": [
+            "È severamente vietato accedere, sostare o introdursi senza espressa autorizzazione nelle aree dell’istituto dichiarate riservate, interdette o soggette a limitazioni di accesso.",
+            "Rientrano in tali aree gli uffici del personale scolastico, le stanze del castello in costruzione o manutenzione, gli ambienti di interesse storico non destinati alle attività scolastiche, i laboratori, gli archivi, l’infermeria, le sezioni riservate della biblioteca e qualsiasi altra area espressamente dichiarata proibita dalla Presidenza.",
+            "L’infermeria è considerata un’area riservata, il cui accesso è consentito esclusivamente ai Medimaghi, al personale sanitario autorizzato e agli studenti che necessitano di assistenza medica. Le visite agli studenti ricoverati sono consentite esclusivamente previa autorizzazione dei Medimaghi, nel limite massimo di un visitatore alla volta per ciascun paziente.",
+            "I Medimaghi hanno facoltà di negare, interrompere o limitare le visite qualora le condizioni di salute del paziente, la necessità di garantire la riservatezza o il regolare svolgimento delle attività sanitarie lo richiedano. È vietato sostare in infermeria senza una valida motivazione o utilizzare tale ambiente come luogo di ritrovo.",
+            "L’assenza di porte chiuse, barriere magiche, segnalazioni o personale addetto alla sorveglianza non costituisce autorizzazione all’accesso.",
+            "È altresì vietato utilizzare incantesimi, artefatti magici o qualsiasi altro espediente volto ad aggirare le restrizioni, forzare gli accessi o eludere la sorveglianza del personale scolastico.",
+            "Le autorizzazioni eventualmente concesse sono strettamente personali, limitate alle finalità e alla durata per cui sono state rilasciate e possono essere revocate in qualsiasi momento.",
+            "Qualunque studente sorpreso all’interno di un’area senza autorizzazione sarà immediatamente allontanato e sottoposto a provvedimenti disciplinari. L’accesso a zone espressamente proibite, l’elusione volontaria delle misure di sicurezza e l’eventuale compromissione dell’incolumità propria o altrui costituiscono infrazioni di particolare gravità, sanzionabili sino all’espulsione definitiva dall’istituto.",
+            "La Presidenza si riserva la facoltà di interdire, temporaneamente o permanentemente, qualsiasi area del castello per ragioni di sicurezza, tutela del patrimonio scolastico o necessità organizzative."
+          ],
+          "outro": ""
+        },
+        {
+          "id": "s-art-13",
+          "chapter": "V — AREE DEL CASTELLO",
+          "icon": "📜",
+          "title": "Art. 13 — Divieto di intrusione",
+          "intro": "<span style=\"font-size: 16px;\"><strong>INFRAZIONI RELATIVE ALL'ACCESSO NON AUTORIZZATO</strong></span>",
+          "points": [
+            "L’ingresso, la permanenza o il tentativo di accesso non autorizzato a un’area riservata o proibita costituiscono infrazione disciplinare.",
+            "La gravità dell’infrazione sarà valutata tenendo conto della natura dell’area interessata, delle modalità di accesso, delle intenzioni dello studente, dell’eventuale elusione delle misure di sicurezza e delle conseguenze derivanti dalla condotta.",
+            "Costituiscono circostanze aggravanti la forzatura degli accessi, l’utilizzo non autorizzato della magia, il danneggiamento delle proprietà scolastiche, il coinvolgimento di altri studenti e la reiterazione dell’infrazione.",
+            "La Presidenza si riserva la facoltà di adottare provvedimenti disciplinari proporzionati alla gravità dell’accaduto, sino all’espulsione definitiva dall’istituto nei casi più gravi."
+          ],
+          "outro": ""
+        },
+        {
+          "id": "s-art-14",
+          "chapter": "V — AREE DEL CASTELLO",
+          "icon": "📜",
+          "title": "Art. 14 — Sale comuni delle Case",
+          "intro": "<span style=\"font-size: 16px;\"><strong>ACCESSO ALLE SALE COMUNI E AI DORMITORI DELLE CASE</strong></span>",
+          "points": [
+            "Le sale comuni, i dormitori e tutti gli spazi riservati alle singole Case sono destinati esclusivamente agli studenti appartenenti alla rispettiva Casa.",
+            "È severamente vietato agli studenti accedere alle sale comuni o ai dormitori di una Casa diversa dalla propria, nonché introdurre, accompagnare o agevolare volontariamente l’ingresso di studenti appartenenti ad altre Case, salvo espressa autorizzazione del personale scolastico.",
+            "L’accesso non autorizzato alle aree comuni di un’altra Casa costituisce infrazione disciplinare. Saranno ritenuti responsabili sia gli studenti introdottisi senza autorizzazione sia coloro che ne abbiano volontariamente favorito l’ingresso.",
+            "L’accesso non autorizzato ai dormitori di un’altra Casa costituisce un’infrazione disciplinare grave e comporta, come provvedimento minimo, la sospensione dalle attività didattiche. La durata della sospensione sarà stabilita dalla Presidenza in relazione alla gravità dell’accaduto e all’eventuale recidività.",
+            "Le disposizioni del presente articolo hanno validità permanente, indipendentemente dall’orario, e si applicano sia durante il giorno sia durante il coprifuoco.",
+            "La violazione di tali disposizioni costituisce altresì una mancanza di rispetto nei confronti della riservatezza, della sicurezza e degli spazi personali degli studenti appartenenti alle altre Case."
+          ],
+          "outro": ""
+        },
+        {
+          "id": "s-art-15",
+          "chapter": "VI — OGGETTI E SOSTANZE",
+          "icon": "📜",
+          "title": "Art. 15 — Oggetti pericolosi",
+          "intro": "<span style=\"font-size: 16px;\"><strong>DETENZIONE DI OGGETTI PERICOLOSI E NON AUTORIZZATI</strong></span>",
+          "points": [
+            "È severamente vietato introdurre, detenere, utilizzare o cedere all’interno dell’istituto oggetti, artefatti magici, sostanze, pozioni o strumenti considerati pericolosi, proibiti o non autorizzati dalla Presidenza.",
+            "Il personale scolastico è autorizzato a procedere al sequestro immediato di tali oggetti qualora rappresentino un potenziale pericolo per l’incolumità degli studenti, del personale o per la sicurezza dell’istituto.",
+            "Gli oggetti sequestrati potranno essere trattenuti temporaneamente o definitivamente, previa valutazione della Presidenza, tenendo conto della loro natura, della provenienza e delle finalità per cui sono stati introdotti.",
+            "L’occultamento volontario, il rifiuto di consegnare un oggetto su richiesta del personale scolastico e la distribuzione di materiali proibiti costituiscono ulteriori infrazioni disciplinari.",
+            "Qualora gli oggetti rinvenuti siano riconducibili alla Magia Oscura o rappresentino una grave minaccia per la comunità scolastica, la Presidenza potrà disporre l’espulsione definitiva dello studente e provvedere alla segnalazione presso le competenti autorità del Ministero della Magia."
+          ],
+          "outro": ""
+        },
+        {
+          "id": "s-art-16",
+          "chapter": "VI — OGGETTI E SOSTANZE",
+          "icon": "📜",
+          "title": "Art. 16 — Pozioni e ingredienti",
+          "intro": "<span style=\"font-size: 16px;\"><strong>UTILIZZO E DISTRIBUZIONE DI POZIONI, INGREDIENTI E SOSTANZE MAGICHE</strong></span>",
+          "points": [
+            "Le pozioni, gli ingredienti e le sostanze magiche devono essere utilizzati con responsabilità e prudenza, esclusivamente per finalità didattiche, mediche o espressamente autorizzate dal personale scolastico.",
+            "È vietato preparare, somministrare, distribuire o commercializzare pozioni e sostanze magiche senza autorizzazione, nonché utilizzarle per alterare lo stato fisico, mentale o emotivo di altre persone senza il loro consenso.",
+            "È altresì vietato condurre esperimenti non autorizzati che possano compromettere la sicurezza propria, altrui o dell’istituto.",
+            "Il personale scolastico è autorizzato a sequestrare pozioni, ingredienti e sostanze detenuti o utilizzati in violazione del presente regolamento.",
+            "L’utilizzo improprio, la distribuzione non autorizzata e la somministrazione volontaria di sostanze potenzialmente dannose costituiscono infrazioni disciplinari.",
+            "Qualora tali condotte provochino danni, intossicazioni o mettano in pericolo l’incolumità altrui, la Presidenza potrà adottare provvedimenti disciplinari di particolare gravità, sino all’espulsione definitiva dall’istituto e alla segnalazione alle competenti autorità ministeriali."
+          ],
+          "outro": ""
+        },
+        {
+          "id": "s-art-17",
+          "chapter": "VI — OGGETTI E SOSTANZE",
+          "icon": "📜",
+          "title": "Art. 17 — Possesso e utilizzo delle bacchette",
+          "intro": "<span style=\"font-size: 16px;\"><strong>CUSTODIA, UTILIZZO E RITIRO DELLA BACCHETTA MAGICA</strong></span>",
+          "points": [
+            "La bacchetta magica è un oggetto strettamente personale, del quale ogni studente è responsabile. È vietato sottrarre, occultare, danneggiare, maneggiare o utilizzare la bacchetta di un’altra persona senza il consenso del legittimo proprietario.",
+            "La sottrazione o l’utilizzo non autorizzato di una bacchetta altrui costituisce infrazione disciplinare. L’impiego della stessa per minacciare, aggredire o arrecare danno al proprietario o a terzi costituisce un’aggravante di particolare gravità.",
+            "Il personale scolastico è autorizzato a disporre il ritiro immediato e temporaneo della bacchetta di uno studente per motivi disciplinari, di sicurezza, di prevenzione o per impedire un utilizzo improprio della magia.",
+            "Lo studente è tenuto a consegnare la propria bacchetta senza opporre resistenza. Il rifiuto della consegna, il tentativo di sottrarsi al provvedimento o il recupero della bacchetta senza autorizzazione costituiscono ulteriori infrazioni disciplinari.",
+            "Durante il periodo di ritiro è altresì vietato procurarsi, prendere in prestito o utilizzare un’altra bacchetta allo scopo di eludere il provvedimento ricevuto.",
+            "La bacchetta ritirata dovrà essere custodita dal personale scolastico autorizzato e restituita esclusivamente al termine del provvedimento, secondo le disposizioni stabilite dall’autorità scolastica competente.",
+            "Nei casi di particolare gravità o di reiterata violazione del regolamento, la Presidenza potrà disporre il prolungamento del periodo di ritiro, la sospensione dalle attività didattiche o l’espulsione definitiva dall’istituto."
+          ],
+          "outro": ""
+        },
+        {
+          "id": "s-art-18",
+          "chapter": "VII — INFRAZIONI DISCIPLINARI",
+          "icon": "📜",
+          "title": "Art. 18 — Valutazione delle infrazioni",
+          "intro": "<span style=\"font-size: 16px;\"><strong>CRITERI DI VALUTAZIONE E PROPORZIONALITA' DELLE SANZIONI DISCIPLINARI</strong></span>",
+          "points": [
+            "Ogni provvedimento disciplinare deve essere proporzionato alla natura e alla gravità dell’infrazione commessa, nel rispetto dei principi di imparzialità, equità e responsabilità individuale.",
+            "Nella determinazione della sanzione saranno valutate la gravità del comportamento, la volontarietà dell’azione, le circostanze in cui si è verificato il fatto, le conseguenze provocate, l’eventuale pericolo arrecato a persone o proprietà scolastiche, la collaborazione dello studente nell’accertamento dei fatti e la presenza di precedenti disciplinari.",
+            "Un’infrazione commessa accidentalmente, per errore o senza intenzione di arrecare danno potrà comportare un provvedimento meno severo rispetto alla medesima infrazione commessa intenzionalmente. Tuttavia, l’assenza di intenzionalità non esonera necessariamente lo studente dalle proprie responsabilità.",
+            "Costituiscono circostanze aggravanti la premeditazione, la recidività, il tentativo di occultare l’accaduto, le dichiarazioni mendaci, il coinvolgimento volontario di altri studenti e la mancata collaborazione con il personale scolastico.",
+            "Il riconoscimento delle proprie responsabilità, la collaborazione spontanea e il concreto ravvedimento potranno essere considerati circostanze attenuanti, senza tuttavia garantire l’annullamento della sanzione.",
+            "La Presidenza si riserva la facoltà di valutare ogni singolo caso e di confermare, modificare o aggravare i provvedimenti disciplinari adottati, nel rispetto delle disposizioni e delle sanzioni minime previste dal presente regolamento."
+          ],
+          "outro": ""
+        },
+        {
+          "id": "s-level-1",
+          "chapter": "VII — INFRAZIONI DISCIPLINARI",
+          "icon": "⚖️",
+          "title": "Livello I — Infrazioni lievi",
+          "intro": "<span style=\"font-size: 16px;\"><strong>INFRAZIONI DISCIPLINARI DI LIEVE ENTITA'</strong></span>",
+          "points": [
+            "Sono considerate infrazioni lievi tutte quelle condotte che, pur violando il regolamento scolastico, non rappresentano un grave pericolo per la sicurezza, l’incolumità o il regolare funzionamento dell’istituto.",
+            "Rientrano in tale categoria il disturbo delle lezioni, i comportamenti eccessivamente rumorosi, il mancato rispetto di disposizioni di minore rilevanza, gli atteggiamenti poco diligenti e le violazioni occasionali del regolamento scolastico.",
+            "Per tali infrazioni, il personale scolastico potrà disporre un richiamo verbale, un ammonimento disciplinare, la sottrazione di punti alla Casa di appartenenza o l’assegnazione di una detenzione disciplinare.",
+            "Il provvedimento adottato dovrà essere proporzionato alla condotta dello studente e alle circostanze dell’accaduto.",
+            "La reiterazione di infrazioni lievi, specialmente a seguito di precedenti richiami o ammonimenti, potrà comportare la riclassificazione della condotta come infrazione di maggiore gravità e la conseguente applicazione di sanzioni più severe."
+          ],
+          "outro": ""
+        },
+        {
+          "id": "s-level-2",
+          "chapter": "VII — INFRAZIONI DISCIPLINARI",
+          "icon": "⚖️",
+          "title": "Livello II — Infrazioni gravi",
+          "intro": "<span style=\"font-size: 16px;\"><strong>INFRAZIONI DISCIPLINARI DI GRAVE</strong></span>",
+          "points": [
+            "Sono considerate infrazioni gravi tutte quelle condotte che compromettono l’ordine, la disciplina, la sicurezza della comunità scolastica o il rispetto dell’autorità del personale scolastico.",
+            "Rientrano in tale categoria la reiterazione di infrazioni lievi, la disobbedienza deliberata, l’accesso non autorizzato alle aree riservate, la partecipazione a duelli non autorizzati, il danneggiamento delle proprietà scolastiche, le minacce, le intimidazioni e la sottrazione o l’utilizzo non autorizzato della bacchetta di un’altra persona.",
+            "Per tali infrazioni potranno essere disposte la sottrazione di punti alla Casa di appartenenza, la detenzione disciplinare, il ritiro temporaneo della bacchetta, la convocazione presso la Vicepresidenza o la Presidenza e la sospensione da determinate attività scolastiche o dalle lezioni, nel rispetto delle sanzioni minime previste dal regolamento.",
+            "Il personale scolastico è tenuto a segnalare l’accaduto alla Presidenza, affinché venga valutata l’eventuale necessità di adottare ulteriori provvedimenti disciplinari.",
+            "La reiterazione di infrazioni gravi, la presenza di circostanze aggravanti o il mancato ravvedimento dello studente potranno comportare la riclassificazione della condotta come infrazione di gravissima entità, con conseguente applicazione di sanzioni più severe."
+          ],
+          "outro": ""
+        },
+        {
+          "id": "s-level-3",
+          "chapter": "VII — INFRAZIONI DISCIPLINARI",
+          "icon": "⚖️",
+          "title": "Livello III — Infrazioni gravissime",
+          "intro": "<span style=\"font-size: 16px;\"><strong>INFRAZIONI DISCIPLINARI DI GRAVISSIMA ENTITA'</strong></span>",
+          "points": [
+            "Sono considerate infrazioni gravissime tutte quelle condotte che rappresentano una seria minaccia per la sicurezza, l’incolumità, l’integrità e il regolare funzionamento della comunità scolastica, nonché quelle che risultano incompatibili con i principi e i valori dell’istituto.",
+            "Rientrano in tale categoria le aggressioni intenzionali, l’utilizzo gravemente irresponsabile della magia, la pratica non autorizzata della Magia Oscura, la deliberata esposizione a pericolo di studenti o membri del personale scolastico, i gravi atti di sabotaggio, gli atti di violenza e la reiterazione di infrazioni disciplinari gravi.",
+            "Per tali infrazioni potranno essere disposti il ritiro immediato della bacchetta, la sospensione temporanea dall’istituto, l’espulsione definitiva dalla Scuola di Magia e Stregoneria di Hogwarts e ulteriori provvedimenti stabiliti dalla Presidenza.",
+            "Il personale scolastico è tenuto a intervenire tempestivamente per garantire la sicurezza della comunità scolastica e a informare immediatamente la Presidenza dell’accaduto.",
+            "In presenza di condotte riconducibili alla Magia Oscura, di gravi aggressioni o di azioni aventi rilevanza penale, la Presidenza provvederà altresì a informare le competenti autorità del Ministero della Magia.",
+            "L’adozione dei provvedimenti disciplinari di tale livello è di esclusiva competenza della Presidenza, fatto salvo il diritto del personale scolastico di intervenire nell’immediato per interrompere la condotta e prevenire ulteriori pericoli.",
+            "L’applicazione delle sanzioni dovrà rispettare i provvedimenti minimi obbligatori previsti dal presente regolamento. La gravità della condotta potrà giustificare l’espulsione definitiva anche in assenza di precedenti disciplinari."
+          ],
+          "outro": ""
+        },
+        {
+          "id": "s-art-19",
+          "chapter": "VIII — PROCEDIMENTO DISCIPLINARE",
+          "icon": "📜",
+          "title": "Art. 19 — Accertamento",
+          "intro": "<span style=\"font-size: 16px;\"><strong>ACCERTAMENTO DEI FATTI E RESPONSABILITA' DISCIPLINARE</strong></span>",
+          "points": [
+            "Prima dell’applicazione di un provvedimento disciplinare grave o gravissimo, la Presidenza procederà, ove possibile, all’accertamento dei fatti, ascoltando le parti coinvolte, eventuali testimoni ed esaminando gli elementi a disposizione.",
+            "Lo studente interessato avrà la possibilità di fornire la propria versione dei fatti e presentare eventuali elementi utili alla valutazione dell’accaduto.",
+            "Le dichiarazioni mendaci, l’occultamento volontario di informazioni, il tentativo di influenzare i testimoni o di ostacolare l’accertamento dei fatti costituiscono ulteriori infrazioni disciplinari.",
+            "Qualora sussistano motivi di sicurezza o situazioni di particolare urgenza, il personale scolastico potrà adottare provvedimenti cautelari immediati, quali il ritiro della bacchetta o l’allontanamento temporaneo dello studente, in attesa della decisione definitiva.",
+            "La valutazione conclusiva e l’applicazione del provvedimento disciplinare spettano alla Presidenza, che dovrà agire secondo criteri di imparzialità, proporzionalità e responsabilità individuale."
+          ],
+          "outro": ""
+        },
+        {
+          "id": "s-art-20",
+          "chapter": "VIII — PROCEDIMENTO DISCIPLINARE",
+          "icon": "📜",
+          "title": "Art. 20 — Proporzionalità della sanzione",
+          "intro": "<span style=\"font-size: 16px;\"><strong>PROPORZIONALITA' E DETERMINAZIONE DELLA SANZIONE</strong></span>",
+          "points": [
+            "Ogni sanzione disciplinare deve essere proporzionata alla gravità dell’infrazione commessa e stabilita dall’autorità scolastica competente, nel rispetto dei principi di imparzialità, equità e responsabilità individuale.",
+            "Nessuna infrazione comporta automaticamente l’applicazione di una determinata sanzione, fatta eccezione per i casi in cui il presente regolamento preveda espressamente un provvedimento minimo obbligatorio.",
+            "Nella determinazione della sanzione saranno valutate la gravità del fatto, le circostanze dell’accaduto, l’intenzionalità della condotta, le conseguenze provocate, gli eventuali precedenti disciplinari e la collaborazione dello studente.",
+            "La presenza di circostanze aggravanti o attenuanti potrà incidere sulla natura e sulla durata del provvedimento disciplinare, senza tuttavia escludere l’applicazione delle sanzioni minime previste.",
+            "La Presidenza si riserva la facoltà di confermare, modificare, aggravare o revocare un provvedimento disciplinare qualora emergano nuovi elementi utili alla valutazione dei fatti."
+          ],
+          "outro": ""
+        },
+        {
+          "id": "s-art-21",
+          "chapter": "VIII — PROCEDIMENTO DISCIPLINARE",
+          "icon": "📜",
+          "title": "Art. 21 — Recidiva",
+          "intro": "<span style=\"font-size: 16px;\"><strong>RECIDIVA E REITERAZIONE DELLE INFRAZIONI DISCIPLINARI</strong></span>",
+          "points": [
+            "La ripetizione della medesima infrazione o la commissione di ulteriori violazioni del regolamento scolastico costituisce circostanza aggravante nella valutazione dei provvedimenti disciplinari.",
+            "Qualora uno studente, nonostante precedenti richiami, ammonimenti o sanzioni, continui ad assumere comportamenti contrari al regolamento, l’autorità scolastica competente potrà adottare provvedimenti progressivamente più severi.",
+            "La reiterazione di infrazioni lievi potrà comportare la loro riclassificazione come infrazioni gravi, così come la reiterazione di infrazioni gravi potrà determinare l’applicazione delle sanzioni previste per le infrazioni gravissime.",
+            "Nella valutazione della recidiva saranno considerati il numero delle infrazioni commesse, la loro frequenza, i precedenti disciplinari e l’eventuale mancato ravvedimento dello studente.",
+            "Qualora lo studente dimostri una persistente inosservanza del regolamento e delle disposizioni impartite dalle autorità scolastiche, la Presidenza potrà disporre la sospensione dalle attività didattiche, la sospensione temporanea dall’istituto o, nei casi più gravi, l’espulsione definitiva dalla scuola."
+          ],
+          "outro": ""
+        },
+        {
+          "id": "s-art-22",
+          "chapter": "VIII — PROCEDIMENTO DISCIPLINARE",
+          "icon": "📜",
+          "title": "Art. 22 — Diritto di essere ascoltati",
+          "intro": "<span style=\"font-size: 16px;\"><strong>DIRITTO DI ESSERE ASCOLTATI</strong></span>",
+          "points": [
+            "Ogni studente coinvolto in un procedimento disciplinare ha diritto di esporre la propria versione dei fatti, fornire chiarimenti e presentare eventuali testimonianze o elementi utili all’accertamento delle proprie responsabilità.",
+            "L’autorità scolastica competente è tenuta ad ascoltare lo studente con imparzialità, valutando le dichiarazioni ricevute e le circostanze dell’accaduto prima di assumere una decisione definitiva.",
+            "Lo studente è tenuto a esprimersi con educazione, sincerità e rispetto dell’autorità scolastica. Eventuali dichiarazioni mendaci, tentativi di manipolazione dei fatti o atteggiamenti irrispettosi potranno costituire ulteriori infrazioni disciplinari.",
+            "Il diritto di essere ascoltati non comporta automaticamente la sospensione, la riduzione o l’annullamento del provvedimento disciplinare.",
+            "La decisione finale spetta all’autorità scolastica competente, nel rispetto delle disposizioni del presente regolamento. Eventuali contestazioni dovranno essere sottoposte alla Presidenza nelle sedi opportune e con modalità rispettose della gerarchia scolastica."
+          ],
+          "outro": ""
+        },
+        {
+          "id": "s-art-23",
+          "chapter": "IX — RAPPORTI CON IL PERSONALE",
+          "icon": "📜",
+          "title": "Art. 23 — Rispetto dei docenti",
+          "intro": "<span style=\"font-size: 16px;\"><strong>RISPETTO E AUTORITA' DEI DOCENTI</strong></span>",
+          "points": [
+            "Il ruolo e l’autorità dei Docenti devono essere rispettati da tutti gli studenti, sia durante le attività didattiche sia al di fuori dell’orario delle lezioni, nell’ambito delle rispettive competenze.",
+            "Gli studenti sono tenuti a rivolgersi ai Docenti con educazione, rispetto e formalità, evitando atteggiamenti provocatori, offensivi, intimidatori o finalizzati a screditarne pubblicamente l’autorità.",
+            "Eventuali divergenze, contestazioni o segnalazioni riguardanti il comportamento, le decisioni o l’operato di un Docente dovranno essere presentate alla Vicepresidenza o alla Presidenza attraverso le modalità previste, senza compromettere il regolare svolgimento delle attività scolastiche.",
+            "Il diritto di esprimere un disaccordo non giustifica atteggiamenti irrispettosi, insubordinazione o comportamenti lesivi della dignità del Docente.",
+            "La Presidenza è tenuta a valutare con imparzialità le segnalazioni ricevute, ascoltando le parti coinvolte e adottando eventuali provvedimenti qualora vengano accertate responsabilità.",
+            "Il mancato rispetto dell’autorità e della dignità del personale docente costituisce infrazione disciplinare e sarà sanzionato in relazione alla gravità della condotta."
+          ],
+          "outro": ""
+        },
+        {
+          "id": "s-art-24",
+          "chapter": "IX — RAPPORTI CON IL PERSONALE",
+          "icon": "📜",
+          "title": "Art. 24 — Provvedimenti dei docenti",
+          "intro": "<span style=\"font-size: 16px;\"><strong>COMPETENZE E PROVVEDIMENTI DISCIPLINARI DEI DOCENTI</strong></span>",
+          "points": [
+            "I Docenti sono autorizzati ad adottare autonomamente provvedimenti disciplinari di lieve entità, quali richiami verbali, ammonimenti, sottrazione di punti alla Casa di appartenenza, detenzioni disciplinari e allontanamento dall’aula.",
+            "Qualora sussistano motivi di sicurezza, necessità disciplinari o un utilizzo improprio della magia, il Docente è altresì autorizzato a disporre il ritiro temporaneo della bacchetta dello studente.",
+            "In presenza di infrazioni gravi o gravissime, il Docente è tenuto a segnalare tempestivamente l’accaduto alla Presidenza, fornendo una ricostruzione dei fatti ed eventuali testimonianze.",
+            "I Docenti non sono autorizzati a disporre autonomamente sospensioni dalle attività didattiche, rimozione di bacchetta, sospensioni dall’istituto o espulsioni definitive, in quanto tali provvedimenti sono di competenza della Presidenza.",
+            "Ogni provvedimento disciplinare deve essere adottato con imparzialità, proporzionalità e nel rispetto del presente regolamento, evitando favoritismi, accanimenti personali e abusi di autorità.",
+            "La Presidenza si riserva la facoltà di riesaminare, confermare, modificare o revocare qualsiasi provvedimento disciplinare adottato dal personale docente."
+          ],
+          "outro": ""
+        },
+        {
+          "id": "s-art-25",
+          "chapter": "X — DISPOSIZIONI FINALI",
+          "icon": "📜",
+          "title": "Art. 25 — Interpretazione del regolamento",
+          "intro": "<span style=\"font-size: 16px;\"><strong>INTERPRETAZIONE E APPLICAZIONE DEL REGOLAMENTO</strong></span>",
+          "points": [
+            "Qualora si verifichino situazioni o condotte non espressamente disciplinate dal presente regolamento, la loro valutazione spetta alla Presidenza e alla Vicepresidenza, nell’ambito delle rispettive competenze.",
+            "Le decisioni dovranno essere assunte nel rispetto dei principi di imparzialità, proporzionalità, sicurezza e tutela della comunità scolastica, tenendo conto delle finalità e dello spirito delle norme vigenti.",
+            "L’assenza di una specifica disposizione non esonera lo studente dalle proprie responsabilità qualora la condotta assunta risulti incompatibile con i principi, la disciplina e il regolare funzionamento dell’istituto.",
+            "In caso di dubbi interpretativi o divergenze nell’applicazione delle norme, l’interpretazione definitiva del regolamento spetta esclusivamente al Preside.",
+            "La Presidenza si riserva inoltre la facoltà di integrare, chiarire o modificare le disposizioni del presente regolamento qualora emergano nuove esigenze organizzative, disciplinari o di sicurezza."
+          ],
+          "outro": ""
+        },
+        {
+          "id": "s-art-26",
+          "chapter": "X — DISPOSIZIONI FINALI",
+          "icon": "📜",
+          "title": "Art. 26 — Modifiche",
+          "intro": "<strong><span style=\"font-size: 16px;\">MODIFICHE E AGGIORNAMENTI DEL REGOLAMENTO</span></strong>",
+          "points": [
+            "Il presente regolamento può essere modificato, integrato o aggiornato esclusivamente dalla Presidenza qualora esigenze organizzative, didattiche, disciplinari o di sicurezza lo rendano necessario.",
+            "Le modifiche potranno riguardare l’introduzione di nuove disposizioni, la revisione delle norme esistenti o l’abrogazione di quelle ritenute non più adeguate alle esigenze dell’istituto.",
+            "Ogni modifica dovrà essere ufficialmente comunicata alla comunità scolastica attraverso gli appositi canali istituzionali, specificandone l’entrata in vigore.",
+            "Dal momento della pubblicazione, tutti gli studenti e i membri del personale scolastico sono tenuti a prendere visione delle nuove disposizioni e a rispettarle. La mancata conoscenza delle modifiche ufficialmente comunicate non costituisce motivo di esonero dalle proprie responsabilità.",
+            "Nessun membro del personale scolastico è autorizzato a modificare, integrare o abrogare autonomamente le disposizioni del presente regolamento senza l’approvazione del Preside."
+          ],
+          "outro": ""
+        },
+        {
+          "id": "s-art-27",
+          "chapter": "X — DISPOSIZIONI FINALI",
+          "icon": "📜",
+          "title": "Art. 27 — Entrata in vigore",
+          "intro": "<span style=\"font-size: 16px;\"><strong>ENTRATA IN VIGORE E OBBLIGATORIETA' DEL REGOLAMENTO</strong></span>",
+          "points": [
+            "Il presente regolamento entra ufficialmente in vigore dalla data della sua pubblicazione ed è vincolante per tutti gli studenti e i membri della comunità scolastica, indipendentemente dal ruolo ricoperto, dall’anno scolastico e dalla Casa di appartenenza.",
+            "Ogni membro dell’istituto è tenuto a prendere visione delle disposizioni contenute nel presente regolamento, a comprenderne il contenuto e a rispettarle integralmente.",
+            "La mancata conoscenza del regolamento non costituisce motivo di giustificazione, esonero dalle proprie responsabilità o annullamento di eventuali provvedimenti disciplinari.",
+            "Con l’entrata in vigore del presente regolamento, tutte le precedenti disposizioni incompatibili con esso sono da intendersi abrogate.",
+            "La Presidenza e il personale scolastico, nell’ambito delle rispettive competenze, sono incaricati di garantirne la corretta applicazione e il pieno rispetto.",
+            "Il presente regolamento rimarrà in vigore fino a eventuale modifica, sostituzione o abrogazione ufficialmente disposta dalla Presidenza."
+          ],
+          "outro": ""
+        }
+      ]
+    }
+  ],
+  "clubsPage": {
+    "version": 1,
+    "texts": {
+      "t0032": "Sette Club tradizionali e un percorso formativo dedicato alle arti. Ogni scheda spiega cosa si studia, quali attività si possono svolgere e quali strade future potrebbe ispirare il singolo studente.",
+      "t0048": "PROF. Kailen Crimorv",
+      "t0065": "PROF. Alex Wrenford \nPROF. Stroud Warren",
+      "t0099": "PROF. Alaric Whitmore",
+      "t0149": "Docente di riferimento",
+      "t0150": "PROF. Arcibaldo Spraite",
+      "t0167": "PROF. Dorian Willow",
+      "t0378": "Damocles Harrow",
+      "t0380": "Ariana Chadwick"
+    },
+    "meta": {
+      "title": "Club Scolastici di Hogwarts | Nightfall RP",
+      "description": "Portale dei Club Scolastici di Hogwarts — Nightfall RP. Scopri Pozioni, Duelli, DCAO, Libro, Creature Magiche, Trasfigurazione, Erbologia e Medimagia. Regolamento completo, iscrizioni e possibili professioni dopo il diploma."
+    }
+  }
+}
