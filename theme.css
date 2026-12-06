@@ -308,3 +308,13 @@ footer{align-items:center}
 @media(max-width:720px){.visitor-stats{order:-1;width:100%;justify-content:center}.visitor-stats .visitor-counter{min-width:190px}}
 @media(max-width:440px){.visitor-stats{display:grid;grid-template-columns:1fr;width:100%;max-width:350px}.visitor-stats .visitor-counter{width:100%;max-width:none}}
 @media print{.visitor-stats{display:none!important}}
+
+/* Accesso GitHub senza backend: il token può essere protetto sul dispositivo. */
+.token-check{display:flex;align-items:flex-start;gap:10px;font:13px/1.65 var(--sans);color:#365546;margin:8px 0 15px;cursor:pointer}
+.token-check input{flex:none;width:17px;height:17px;accent-color:#315844;margin:3px 0 0}
+#authGate .help a{color:#2c6250;text-decoration:underline;font-weight:650}
+#authGate .help code{font-size:12px;background:#e8ede7;padding:2px 5px;border-radius:4px}
+#authGate .actions{gap:9px;flex-wrap:wrap}
+#authGate input[type=password]{max-width:100%;font-size:14px}
+#authGate #loginExplanation{font-size:14px;line-height:1.75;color:#435e4e}
+#forgetTokenBtn{color:#6b563d}
